@@ -1,0 +1,105 @@
+{
+ "args": {
+  "pool": 60,
+  "routes": 500,
+  "n": [
+   1,
+   4,
+   8
+  ],
+  "shield": "fixed",
+  "calib": "calib.json",
+  "rho_calib": "calib_rho.json",
+  "floor": 1.0,
+  "out": "results_route",
+  "procs": 2,
+  "quick": true
+ },
+ "alpha": 0.02275013194817922,
+ "rows": [
+  {
+   "shield": "fixed",
+   "allocation": "naive",
+   "n_features": 1,
+   "bound": 0.02275013194817921,
+   "certified": 496,
+   "wrong": 0,
+   "unresolved": 4,
+   "time": 31.820559948085727,
+   "scans": 7.162,
+   "certified_frac": 0.992,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.008
+  },
+  {
+   "shield": "fixed",
+   "allocation": "allocated",
+   "n_features": 1,
+   "bound": 0.02275013194817922,
+   "certified": 496,
+   "wrong": 0,
+   "unresolved": 4,
+   "time": 32.403151089352654,
+   "scans": 7.362,
+   "certified_frac": 0.992,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.008
+  },
+  {
+   "shield": "fixed",
+   "allocation": "naive",
+   "n_features": 4,
+   "bound": 0.08794194790060539,
+   "certified": 470,
+   "wrong": 0,
+   "unresolved": 30,
+   "time": 127.46664731980009,
+   "scans": 28.456,
+   "certified_frac": 0.94,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.06
+  },
+  {
+   "shield": "fixed",
+   "allocation": "allocated",
+   "n_features": 4,
+   "bound": 0.02275013194817922,
+   "certified": 462,
+   "wrong": 0,
+   "unresolved": 38,
+   "time": 129.77730751470924,
+   "scans": 30.268,
+   "certified_frac": 0.924,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.076
+  },
+  {
+   "shield": "fixed",
+   "allocation": "naive",
+   "n_features": 8,
+   "bound": 0.16815010960065802,
+   "certified": 427,
+   "wrong": 0,
+   "unresolved": 73,
+   "time": 259.59602761382865,
+   "scans": 59.894,
+   "certified_frac": 0.854,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.146
+  },
+  {
+   "shield": "fixed",
+   "allocation": "allocated",
+   "n_features": 8,
+   "bound": 0.02275013194817922,
+   "certified": 449,
+   "wrong": 0,
+   "unresolved": 51,
+   "time": 257.40862703963387,
+   "scans": 59.12,
+   "certified_frac": 0.898,
+   "wrong_frac": 0.0,
+   "unresolved_frac": 0.102
+  }
+ ]
+}

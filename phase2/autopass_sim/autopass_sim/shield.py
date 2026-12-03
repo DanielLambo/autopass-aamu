@@ -53,7 +53,8 @@ from __future__ import annotations
 
 import math
 
-__all__ = ["z_threshold", "rho_from_tuning", "alpha_from_z", "variance_inflation", "MODES"]
+__all__ = ["z_threshold", "rho_from_tuning", "alpha_from_z", "variance_inflation",
+           "route_alpha", "route_error_bound", "MODES"]
 
 MODES = ("fixed", "bonferroni", "mixture")
 
@@ -162,3 +163,44 @@ def variance_inflation(phi: float) -> float:
     if not -1.0 < phi < 1.0:
         raise ValueError(f"phi must be in (-1, 1), got {phi}")
     return (1.0 + phi) / (1.0 - phi)
+
+
+# --------------------------------------------------------------------------- routes
+
+def route_alpha(alpha: float, n_features: int) -> float:
+    """Per-feature error budget so that a whole ROUTE is certified at level `alpha`.
+
+    A route is passable only if *every* opening on it is, so the route's claim is a
+    conjunction (Dr. Fu's guidance, section 4: Acc(tau, A) = AND over features). A rule
+    that is wrong at most alpha of the time per feature is wrong far more often than that
+    over a route: the chance of at least one wrong PASS on n features runs up to
+    1 - (1 - alpha)^n, which for alpha = Phi(-2) and n = 6 is about 13%, not 2.3%.
+
+    Bonferroni (alpha / n) is the allocation used here. The Sidak allocation
+    1 - (1 - alpha)^(1/n) is slightly tighter but needs the per-feature errors to be
+    independent, and they are not: every feature is measured by the same robot through the
+    same calibration, so a calibration error moves all of them together. Bonferroni needs
+    no independence assumption and costs very little at these n.
+
+    The result is meant to be passed to `z_threshold` as its `alpha`, which gives a bound
+    valid over repeated looks AND over the features of the route at once.
+    """
+    if n_features < 1:
+        raise ValueError("a route has at least one feature")
+    if not 0.0 < alpha < 0.5:
+        raise ValueError(f"alpha must be in (0, 0.5), got {alpha}")
+    return alpha / n_features
+
+
+def route_error_bound(alpha_per_feature: float, n_features: int, allocated: bool = False) -> float:
+    """Worst-case probability that a certified route contains an impassable feature.
+
+    allocated=False: each feature was tested at `alpha_per_feature` with no route
+    correction, so the route bound is 1 - (1 - alpha)^n -- what the naive rule actually
+    delivers. allocated=True: the budget was already split, so the bound is alpha itself.
+    """
+    if n_features < 1:
+        raise ValueError("a route has at least one feature")
+    if allocated:
+        return alpha_per_feature
+    return 1.0 - (1.0 - alpha_per_feature) ** n_features

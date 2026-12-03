@@ -102,3 +102,47 @@ def test_seeded_worlds_still_reproduce():
     a = [d.w for d in make_world(np.random.default_rng(3), "corridor").doors]
     b = [d.w for d in make_world(np.random.default_rng(3), "corridor").doors]
     assert a == b
+
+
+# --------------------------------------------------------------------- route level
+
+def test_route_alpha_splits_the_budget():
+    from autopass_sim.shield import route_alpha, route_error_bound
+    a = alpha_from_z(2.0)
+    assert route_alpha(a, 1) == a                      # one feature: unchanged
+    assert route_alpha(a, 6) == pytest.approx(a / 6)
+    with pytest.raises(ValueError):
+        route_alpha(a, 0)
+
+
+def test_naive_route_error_is_much_worse_than_per_feature():
+    """The number the pivot rests on: per-door 2.3% is ~13% over a six-door route."""
+    from autopass_sim.shield import route_error_bound
+    a = alpha_from_z(2.0)
+    assert route_error_bound(a, 1) == pytest.approx(a)
+    six = route_error_bound(a, 6)
+    assert six == pytest.approx(1 - (1 - a) ** 6)
+    assert 0.12 < six < 0.14
+    assert six > 5 * a
+
+
+def test_allocation_restores_the_route_bound():
+    from autopass_sim.shield import route_alpha, route_error_bound
+    a = alpha_from_z(2.0)
+    for n in (1, 2, 6, 12):
+        per = route_alpha(a, n)
+        assert route_error_bound(per, n) <= a + 1e-12   # union bound holds with room to spare
+
+
+def test_route_budget_makes_the_threshold_stricter():
+    """A route of n features must demand more evidence per feature, in every mode."""
+    from autopass_sim.shield import route_alpha
+    a = alpha_from_z(2.0)
+    for mode in ("bonferroni", "mixture"):
+        z1 = z_threshold(2.0, mode, alpha=route_alpha(a, 1))
+        z6 = z_threshold(2.0, mode, alpha=route_alpha(a, 6))
+        assert z6 > z1
+
+
+def test_route_default_is_single_feature():
+    assert Config().n_route_features == 1

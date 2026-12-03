@@ -16,7 +16,7 @@ Action index layout (N_MAX doors, K viewpoints per door):
     N*K + 1 + N + i    REJECT(door i)   mark door i blocked
 """
 import os
-from autopass_sim.shield import z_threshold, variance_inflation
+from autopass_sim.shield import z_threshold, variance_inflation, route_alpha, alpha_from_z
 import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
@@ -206,7 +206,8 @@ class AutoPassEnv(gym.Env):
         # same shield as mission.py: threshold grows with the information collected
         V = 1.0 / (s * s) / variance_inflation(self.cfg.ar1_phi)
         s = float(1.0 / np.sqrt(V))
-        z_t = z_threshold(V, self.cfg.shield_mode, self.cfg.z, K=self.cfg.shield_K,
+        a = route_alpha(alpha_from_z(self.cfg.z), self.cfg.n_route_features)
+        z_t = z_threshold(V, self.cfg.shield_mode, self.cfg.z, alpha=a, K=self.cfg.shield_K,
                           n_tune=self.cfg.shield_n_tune, sigma_ref=self.cfg.shield_sigma_ref)
         if m - b >= z_t * s:
             return "PASS"

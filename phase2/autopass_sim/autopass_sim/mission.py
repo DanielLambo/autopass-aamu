@@ -16,7 +16,7 @@ import numpy as np
 from .sensor import scan, estimate_width, view_geometry, VoxelMap, jambs_visible, edge_density
 from .planners import astar, rrt_star, free_with_blocked, resample, path_length
 from .observability import cost_field
-from .shield import z_threshold, variance_inflation
+from .shield import z_threshold, variance_inflation, route_alpha, alpha_from_z
 
 
 @dataclass
@@ -29,6 +29,7 @@ class Config:
     z: float = 2.0
     shield_mode: str = "fixed"      # fixed (Report 2/3) | bonferroni | mixture
     shield_K: int = 20              # bonferroni: pre-declared number of looks
+    n_route_features: int = 1       # openings the route must clear; splits the error budget
     shield_n_tune: float = 5.0      # mixture: sweeps at shield_sigma_ref to tune rho for
     shield_sigma_ref: float = 2.0   # cm, reference per-sweep sigma for that tuning
     ar1_phi: float = 0.0            # lag-1 correlation of within-dwell sweep noise
@@ -110,7 +111,8 @@ def _decide(obs, cfg, model):
     # correlated sweeps carry less information than their count suggests
     V = q.sum() / variance_inflation(cfg.ar1_phi)
     sig = float(1 / np.sqrt(V))
-    z_t = z_threshold(V, cfg.shield_mode, cfg.z, K=cfg.shield_K,
+    a = route_alpha(alpha_from_z(cfg.z), cfg.n_route_features)
+    z_t = z_threshold(V, cfg.shield_mode, cfg.z, alpha=a, K=cfg.shield_K,
                       n_tune=cfg.shield_n_tune, sigma_ref=cfg.shield_sigma_ref)
     if m - b >= z_t * sig:
         return "PASS", m, O
