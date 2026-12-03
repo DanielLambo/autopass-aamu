@@ -119,9 +119,9 @@ def _reachable(free, a, b, res):
     return ia != 0 and ia == ib
 
 
-def make_world(rng, layout="room", agent_w=0.813, n_doors=None, max_tries=200):
+def make_world(rng, layout="room", agent_w=0.813, n_doors=None, max_tries=200, stress=False):
     for _ in range(max_tries):
-        w = _sample(rng, layout, agent_w, n_doors).build()
+        w = _sample(rng, layout, agent_w, n_doors, stress=stress).build()
         if not (w.is_free(w.start) and w.is_free(w.goal)):
             continue
         # every door must be usable: test with only that door open
@@ -136,10 +136,19 @@ def make_world(rng, layout="room", agent_w=0.813, n_doors=None, max_tries=200):
     raise RuntimeError("could not generate a valid world")
 
 
-def _door_widths(rng, n, agent_w):
-    """One clearly passable door, the rest within +/-3 cm of the agent requirement."""
+def _door_widths(rng, n, agent_w, stress=False):
+    """One clearly passable door, the rest within +/-3 cm of the agent requirement.
+
+    stress=True puts every other door just *below* the requirement (0.1-2 cm too narrow).
+    Those are the doors a commit test can only get wrong in one direction, so the stress
+    set is where a false PASS actually shows up; the standard generator draws them either
+    side of the threshold, which dilutes the rate.
+    """
     ws = [agent_w + rng.uniform(0.07, 0.13)]
-    ws += list(agent_w + rng.uniform(-0.03, 0.03, n - 1))
+    if stress:
+        ws += list(agent_w - rng.uniform(0.001, 0.02, n - 1))
+    else:
+        ws += list(agent_w + rng.uniform(-0.03, 0.03, n - 1))
     rng.shuffle(ws)
     return ws
 
@@ -150,7 +159,7 @@ def _frame(rng):
     return 0.0095, rng.uniform(0.033, 0.036)   # wood stop 3/8 in on a 1-3/8 in door
 
 
-def _sample(rng, layout, agent_w, n_doors):
+def _sample(rng, layout, agent_w, n_doors, stress=False):
     n = n_doors or int(rng.integers(2, 4))
     if layout == "corridor":
         W, H = rng.uniform(12, 16), rng.uniform(8, 10)
@@ -181,7 +190,7 @@ def _sample(rng, layout, agent_w, n_doors):
         if np.hypot(x + bw / 2 - goal[0], y + bh / 2 - goal[1]) > 1.2:
             boxes.append((x, y, x + bw, y + bh))
     doors = []
-    for i, (x, w) in enumerate(zip(xs, _door_widths(rng, n, agent_w))):
+    for i, (x, w) in enumerate(zip(xs, _door_widths(rng, n, agent_w, stress=stress))):
         s, r = _frame(rng)
         doors.append(Door(i, float(x), float(wall_y), float(w), s, r))
     return World(layout, float(W), float(H), float(wall_y), doors, boxes, start, goal)

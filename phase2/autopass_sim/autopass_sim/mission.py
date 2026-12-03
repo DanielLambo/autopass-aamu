@@ -16,6 +16,7 @@ import numpy as np
 from .sensor import scan, estimate_width, view_geometry, VoxelMap, jambs_visible, edge_density
 from .planners import astar, rrt_star, free_with_blocked, resample, path_length
 from .observability import cost_field
+from .shield import z_threshold, variance_inflation
 
 
 @dataclass
@@ -26,6 +27,11 @@ class Config:
     sensor_mode: str = "raw"        # raw | voxelmap
     agent_w: float = 81.3           # cm
     z: float = 2.0
+    shield_mode: str = "fixed"      # fixed (Report 2/3) | bonferroni | mixture
+    shield_K: int = 20              # bonferroni: pre-declared number of looks
+    shield_n_tune: float = 5.0      # mixture: sweeps at shield_sigma_ref to tune rho for
+    shield_sigma_ref: float = 2.0   # cm, reference per-sweep sigma for that tuning
+    ar1_phi: float = 0.0            # lag-1 correlation of within-dwell sweep noise
     d_commit: float = 1.2           # m: decide before getting closer than this
     dwell_max: int = 20             # scans (0.5 s each)
     step: float = 0.25              # m between scans (0.5 m/s, 0.5 s per scan)
@@ -101,9 +107,14 @@ def _decide(obs, cfg, model):
     else:
         b = 0.0
     O = float(sum(1 / (o.sig ** 2 + (o.b ** 2 if model.density else 0.0)) for o in obs if o.trusted))
-    if m - b >= cfg.z * sig:
+    # correlated sweeps carry less information than their count suggests
+    V = q.sum() / variance_inflation(cfg.ar1_phi)
+    sig = float(1 / np.sqrt(V))
+    z_t = z_threshold(V, cfg.shield_mode, cfg.z, K=cfg.shield_K,
+                      n_tune=cfg.shield_n_tune, sigma_ref=cfg.shield_sigma_ref)
+    if m - b >= z_t * sig:
         return "PASS", m, O
-    if m + b <= -cfg.z * sig:
+    if m + b <= -z_t * sig:
         return "FAIL", m, O
     return "FLAG", m, O
 

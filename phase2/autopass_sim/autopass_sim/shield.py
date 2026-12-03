@@ -1,0 +1,164 @@
+"""Commit-test thresholds.
+
+Reports 2 and 3 commit to a door when the fused margin clears a fixed multiple of its
+standard error:
+
+    PASS if  m_hat - b >= z * sigma_m,  z = 2
+
+and claim P(wrong PASS) <= Phi(-z) = 2.3% per decision. That bound is for a *single*
+look. The robot tests after every sweep and stops the first time the test passes, so
+the error compounds (Armitage, McPherson & Rowe 1969, doi:10.2307/2343787). Measured in
+simulation at the worst-case null, the fixed rule reaches ~11.6% after 20 looks with
+independent sweeps and ~30% with lag-1 correlation 0.3.
+
+This module replaces the constant z with a threshold that is a function of the evidence
+collected so far, so the error bound holds at every stopping time.
+
+Setup.  With  z_i = w + beta_i + eps_i,  |beta_i| <= B_i,  eps_i sub-Gaussian(sigma_i):
+
+    S_t = sum_i (z_i - w_A - B_i) / sigma_i^2        [1/cm]
+    V_t = sum_i 1 / sigma_i^2                        [1/cm^2]   = 1 / sigma_m^2
+
+Under the unsafe null (w <= w_A) and any admissible bias, S_t is sub-Gaussian with
+variance process V_t, since Var(S_t) = sum sigma_i^2 / sigma_i^4 = V_t.  S_t / V_t is
+exactly the fused (m_hat - b) the existing code already computes.
+
+Modes
+  fixed        z = const (Report 2/3 behaviour; the default, so nothing changes unless asked)
+  bonferroni   z = Phi^-1(1 - alpha/K), valid for at most K pre-declared looks
+  mixture      z_t = u(V_t)/sqrt(V_t), anytime-valid for any number of looks
+
+The mixture boundary is the sub-Gaussian conjugate (normal) mixture of Robbins (1970),
+as given by Howard, Ramdas, McAuliffe & Sekhon (2021), Ann. Statist. 49(2), Eq. 14
+(doi:10.1214/20-AOS1991):
+
+    u_alpha(v) = sqrt( (v + rho) * ln( (v + rho) / (rho * alpha^2) ) )
+
+    P( exists t >= 1 : S_t >= u_alpha(V_t) ) <= alpha
+
+In one line: mixing exp(lam*S - lam^2*V/2) over lam ~ N(0, 1/rho) gives the nonnegative
+supermartingale M_t = sqrt(rho/(V_t+rho)) * exp(S_t^2 / (2(V_t+rho))) with M_0 <= 1, and
+Ville's inequality finishes it.
+
+NOTE (verify before the manuscript): Eq. 14 and Props. 3 and 6 were read through an
+automatic summary of the paper's full text, not the typeset paper. Check the equation
+and the Lambert-W tuning relation against the published version before citing them.
+
+Two-sided vs one-sided.  Eq. 14 is the two-sided boundary.  Used at alpha it is
+conservative for our one-sided question; their Prop. 6 gives a one-sided boundary that is
+nearly the two-sided one at 2*alpha, which is what mode "mixture" uses by default
+(one_sided=True).  Set one_sided=False for the strictly conservative version.
+"""
+from __future__ import annotations
+
+import math
+
+__all__ = ["z_threshold", "rho_from_tuning", "alpha_from_z", "variance_inflation", "MODES"]
+
+MODES = ("fixed", "bonferroni", "mixture")
+
+
+def alpha_from_z(z: float) -> float:
+    """Nominal one-sided error of a fixed-z rule: Phi(-z).  z=2 -> 0.02275."""
+    return 0.5 * math.erfc(z / math.sqrt(2.0))
+
+
+def _probit(p: float) -> float:
+    """Phi^-1(p) by bisection on erfc.  Avoids a scipy dependency in the sim core."""
+    if not 0.0 < p < 1.0:
+        raise ValueError(f"probit needs 0 < p < 1, got {p}")
+    lo, hi = -40.0, 40.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if 0.5 * math.erfc(-mid / math.sqrt(2.0)) < p:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def _lambert_wm1(x: float) -> float:
+    """Lower branch W_{-1}(x) for x in (-1/e, 0).  Newton on w*exp(w) = x."""
+    if not -1.0 / math.e < x < 0.0:
+        raise ValueError(f"W_-1 needs -1/e < x < 0, got {x}")
+    w = math.log(-x) - math.log(-math.log(-x))     # standard asymptotic start
+    for _ in range(100):
+        ew = math.exp(w)
+        f = w * ew - x
+        step = f / (ew * (w + 1.0) - (w + 2.0) * f / (2.0 * w + 2.0))
+        w -= step
+        if abs(step) < 1e-14 * max(1.0, abs(w)):
+            break
+    return w
+
+
+def rho_from_tuning(n_tune: float, sigma_ref: float, alpha: float) -> float:
+    """rho that makes the mixture boundary tightest after `n_tune` sweeps of quality `sigma_ref`.
+
+    rho carries the units of the variance process (1/cm^2), so the tuning point is given
+    as a sweep count at a reference per-sweep sigma in cm, not as a bare number:
+
+        m = n_tune / sigma_ref^2          information after n_tune such sweeps
+        m / rho = -W_{-1}(-alpha^2 / e) - 1        (Howard et al. 2021, Prop. 3)
+
+    Being off by orders of magnitude costs little: u(v)/sqrt(v) grows very slowly past the
+    tuned point, so prefer a conservatively low n_tune.
+    """
+    if n_tune <= 0 or sigma_ref <= 0:
+        raise ValueError("n_tune and sigma_ref must be positive")
+    m = n_tune / (sigma_ref ** 2)
+    return m / (-_lambert_wm1(-(alpha ** 2) / math.e) - 1.0)
+
+
+def _u_mixture(v: float, rho: float, alpha: float) -> float:
+    """Normal-mixture boundary, Howard et al. (2021) Eq. 14."""
+    return math.sqrt((v + rho) * math.log((v + rho) / (rho * alpha * alpha)))
+
+
+def z_threshold(V: float, mode: str = "fixed", z: float = 2.0, alpha: float | None = None,
+                K: int = 20, n_tune: float = 5.0, sigma_ref: float = 2.0,
+                one_sided: bool = True) -> float:
+    """Multiplier to apply to sigma_m for the PASS / FAIL test, given information V = 1/sigma_m^2.
+
+    `alpha` defaults to Phi(-z), so every mode is compared at the same nominal per-decision
+    error as the Report 2/3 rule.
+    """
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}, got {mode!r}")
+    if mode == "fixed":
+        return z
+    a = alpha_from_z(z) if alpha is None else alpha
+    if not 0.0 < a < 0.5:
+        raise ValueError(f"alpha must be in (0, 0.5), got {a}")
+    if mode == "bonferroni":
+        if K < 1:
+            raise ValueError("K must be >= 1")
+        return _probit(1.0 - a / K)
+    # mixture
+    if not V > 0:
+        return float("inf")           # no evidence yet: nothing can pass
+    a_eff = 2.0 * a if one_sided else a
+    rho = rho_from_tuning(n_tune, sigma_ref, a_eff)
+    return _u_mixture(V, rho, a_eff) / math.sqrt(V)
+
+
+def variance_inflation(phi: float) -> float:
+    """Variance inflation factor for an AR(1) sequence with lag-1 correlation phi.
+
+    Var(mean of n) -> (sigma^2 / n) * (1 + phi) / (1 - phi) as n grows, so dividing the
+    per-sweep information by this factor is the same as using an effective sample size
+    n_eff = n * (1 - phi) / (1 + phi).
+
+    Dr. Fu's guidance gives the equicorrelated form Var = (sigma^2/n)[1 + (n-1)rho]; that is
+    the other limit, appropriate for an error shared across a whole dwell rather than a
+    decaying temporal correlation. The bias bound B already carries errors of that kind,
+    which never average down.
+
+    Caveat: AR(1) increments are not martingale differences, so inflating the variance does
+    not by itself transfer the confidence-sequence proof. It is verified empirically in S1
+    (holds at phi = 0.3 and 0.6). The rigorous alternative is to batch sweeps over several
+    correlation lengths and treat batch means as the observations.
+    """
+    if not -1.0 < phi < 1.0:
+        raise ValueError(f"phi must be in (-1, 1), got {phi}")
+    return (1.0 + phi) / (1.0 - phi)
