@@ -17,6 +17,7 @@ from .sensor import scan, estimate_width, view_geometry, VoxelMap, jambs_visible
 from .planners import astar, rrt_star, free_with_blocked, resample, path_length
 from .observability import cost_field
 from .shield import z_threshold, variance_inflation, route_alpha, alpha_from_z
+from .explain import Verdict
 
 
 @dataclass
@@ -52,6 +53,7 @@ class Obs:
     psi: float
     trusted: bool
     b: float = 0.5   # per-sweep bias bound, cm (trusted protocol)
+    geom_ok: bool = True   # viewing angle alone was acceptable (before the jamb check)
 
 
 class Tracer:
@@ -97,9 +99,27 @@ class Result:
 
 
 def _decide(obs, cfg, model):
+    """Backward-compatible wrapper: the verdict's outcome, margin and observability."""
+    v = _verdict(obs, cfg, model)
+    return v.outcome, v.margin_cm, v.O
+
+
+def _verdict(obs, cfg, model, feature_id=None):
+    """The decision plus everything needed to justify it (see explain.py)."""
     use = [o for o in obs if o.trusted] if cfg.protocol == "trusted" else [o for o in obs if o.d <= model.d_max]
     if not use:
-        return "FLAG", np.nan, 0.0
+        best = min(obs, key=lambda o: o.psi) if obs else None
+        if best is None:
+            reason = "no_view"
+        elif any(o.geom_ok for o in obs):
+            reason = "occluded"          # angle was fine, both jambs never visible at once
+        else:
+            reason = "bad_angle"
+        return Verdict(outcome="FLAG", reason=reason, requirement_cm=cfg.agent_w,
+                       margin_cm=np.nan, n_obs=len(obs), n_trusted=0,
+                       best_psi=best.psi if best else np.nan,
+                       best_d=best.d if best else np.nan,
+                       psi_safe=getattr(model, "psi_safe", np.nan), feature_id=feature_id)
     q = np.array([1 / o.sig ** 2 for o in use])
     m = float((q * np.array([o.m for o in use])).sum() / q.sum())
     sig = float(1 / np.sqrt(q.sum()))
@@ -114,11 +134,17 @@ def _decide(obs, cfg, model):
     a = route_alpha(alpha_from_z(cfg.z), cfg.n_route_features)
     z_t = z_threshold(V, cfg.shield_mode, cfg.z, alpha=a, K=cfg.shield_K,
                       n_tune=cfg.shield_n_tune, sigma_ref=cfg.shield_sigma_ref)
+    best = min(use, key=lambda o: o.psi)
+    v = Verdict(width_cm=m + cfg.agent_w, requirement_cm=cfg.agent_w, margin_cm=m, bias_cm=b,
+                sigma_cm=sig, z=z_t, n_obs=len(obs), n_trusted=len(use), best_psi=best.psi,
+                best_d=best.d, psi_safe=getattr(model, "psi_safe", np.nan), O=O, feature_id=feature_id)
     if m - b >= z_t * sig:
-        return "PASS", m, O
-    if m + b <= -z_t * sig:
-        return "FAIL", m, O
-    return "FLAG", m, O
+        v.outcome, v.reason = "PASS", "clears"
+    elif m + b <= -z_t * sig:
+        v.outcome, v.reason = "FAIL", "too_narrow"
+    else:
+        v.outcome, v.reason = "FLAG", "borderline"
+    return v
 
 
 def _observe(world, pos, rng, cfg, model, memory, vmap):
@@ -151,8 +177,9 @@ def _observe(world, pos, rng, cfg, model, memory, vmap):
             est = w * 100 - model.b0(dist)
             sig = model.sigma(dist)
             b = model.b_res
-        trusted = model.trusted(dist, psi) and jambs_visible(world, d, pos)
-        memory[d.id].append(Obs(est - cfg.agent_w, sig, dist, psi, trusted, b))
+        geom_ok = bool(model.trusted(dist, psi))        # angle and range alone
+        trusted = geom_ok and jambs_visible(world, d, pos)
+        memory[d.id].append(Obs(est - cfg.agent_w, sig, dist, psi, trusted, b, geom_ok))
     if cfg.tracer is not None:
         cfg.tracer.scan(world, pos, P, memory, cfg, model)
 
