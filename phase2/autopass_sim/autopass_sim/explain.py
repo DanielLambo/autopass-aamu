@@ -23,7 +23,8 @@ from dataclasses import dataclass, field
 
 __all__ = ["Verdict", "describe", "binding_feature", "describe_route"]
 
-REASONS = ("clears", "too_narrow", "borderline", "bad_angle", "occluded", "no_view")
+REASONS = ("measured", "clears", "too_narrow", "borderline", "bad_angle", "occluded", "no_view")
+#  "measured" = fused but no agent applied yet (a survey record); the rest are decided
 
 
 @dataclass
@@ -36,6 +37,7 @@ class Verdict:
     bias_cm: float = 0.0              # bound on systematic error; never averages down
     sigma_cm: float = float("nan")    # standard error of the fused estimate
     z: float = float("nan")           # evidence multiplier the shield demanded
+    V: float = float("nan")           # information collected, 1/sigma^2
     n_obs: int = 0
     n_trusted: int = 0
     best_psi: float = float("nan")    # squarest view achieved, deg
@@ -65,6 +67,9 @@ def _cm(x):
 def describe(v):
     """One plain sentence for a verdict, in the numbers the robot actually measured."""
     where = "" if v.feature_id is None else f"Opening {v.feature_id}: "
+    if v.reason == "measured":
+        return (f"{where}{_cm(v.width_cm)} ± {_cm(v.sigma_cm)} clear. "
+                f"No agent applied yet.")
     if v.reason == "clears":
         return (f"{where}PASS — {_cm(v.width_cm)} clear against a {_cm(v.requirement_cm)} "
                 f"requirement. Clears by {_cm(v.margin_cm)}, which is outside the "

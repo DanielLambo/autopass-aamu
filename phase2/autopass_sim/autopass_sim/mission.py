@@ -11,7 +11,7 @@ Decision protocols (margin m = measured width - agent requirement, in cm)
 On FLAG the robot stops at the commit point and keeps scanning (up to `dwell_max` scans).
 Still FLAG -> door left unresolved (treated as blocked, robot replans).
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import numpy as np
 from .sensor import scan, estimate_width, view_geometry, VoxelMap, jambs_visible, edge_density
 from .planners import astar, rrt_star, free_with_blocked, resample, path_length
@@ -106,6 +106,16 @@ def _decide(obs, cfg, model):
 
 def _verdict(obs, cfg, model, feature_id=None):
     """The decision plus everything needed to justify it (see explain.py)."""
+    return _threshold(_fuse(obs, cfg, model, feature_id), cfg, model)
+
+
+def _fuse(obs, cfg, model, feature_id=None):
+    """Combine observations into a Verdict with no outcome yet: geometry and its uncertainty.
+
+    Split out from the decision so a survey can store this and apply an agent profile
+    later (see survey.py). Everything here is a property of the opening and of how well
+    it was seen; nothing here depends on who is asking.
+    """
     use = [o for o in obs if o.trusted] if cfg.protocol == "trusted" else [o for o in obs if o.d <= model.d_max]
     if not use:
         best = min(obs, key=lambda o: o.psi) if obs else None
@@ -135,9 +145,25 @@ def _verdict(obs, cfg, model, feature_id=None):
     z_t = z_threshold(V, cfg.shield_mode, cfg.z, alpha=a, K=cfg.shield_K,
                       n_tune=cfg.shield_n_tune, sigma_ref=cfg.shield_sigma_ref)
     best = min(use, key=lambda o: o.psi)
-    v = Verdict(width_cm=m + cfg.agent_w, requirement_cm=cfg.agent_w, margin_cm=m, bias_cm=b,
-                sigma_cm=sig, z=z_t, n_obs=len(obs), n_trusted=len(use), best_psi=best.psi,
-                best_d=best.d, psi_safe=getattr(model, "psi_safe", np.nan), O=O, feature_id=feature_id)
+    return Verdict(outcome="", reason="measured",
+                   width_cm=m + cfg.agent_w, requirement_cm=cfg.agent_w, margin_cm=m, bias_cm=b,
+                   sigma_cm=sig, z=z_t, V=float(V), n_obs=len(obs), n_trusted=len(use),
+                   best_psi=best.psi, best_d=best.d,
+                   psi_safe=getattr(model, "psi_safe", np.nan), O=O, feature_id=feature_id)
+
+
+def _threshold(v, cfg, model, agent_w=None):
+    """Apply an agent requirement and the shield to a fused measurement.
+
+    agent_w defaults to the config's, which is what the live mission uses. A survey passes
+    one in per query, so the same stored measurement answers for a wheelchair, a walker or
+    a delivery robot without being measured again.
+    """
+    if v.reason in ("no_view", "bad_angle", "occluded"):
+        return v
+    if agent_w is not None and agent_w != v.requirement_cm:
+        v = replace(v, requirement_cm=agent_w, margin_cm=v.width_cm - agent_w)
+    m, b, sig, z_t = v.margin_cm, v.bias_cm, v.sigma_cm, v.z
     if m - b >= z_t * sig:
         v.outcome, v.reason = "PASS", "clears"
     elif m + b <= -z_t * sig:
