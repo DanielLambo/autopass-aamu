@@ -28,7 +28,8 @@ from dataclasses import dataclass, field, replace
 from .mission import _fuse, _threshold
 from .explain import describe, binding_feature
 
-__all__ = ["Record", "AGENTS", "survey_feature", "query", "query_route", "decisive_for_all"]
+__all__ = ["Record", "AGENTS", "survey_feature", "query", "query_route", "decisive_for_all",
+           "band", "StopAdvice", "when_to_stop"]
 
 # Clear-width requirements in cm. ADA 404.2.3 is 32 in = 81.3 cm; the rest are typical
 # published figures and should be replaced with the profiles the study actually adopts.
@@ -97,3 +98,82 @@ def decisive_for_all(record, agents, cfg, model=None):
         except ValueError:
             out[a] = "FLAG"
     return out
+
+
+# ------------------------------------------------------- when has it looked enough?
+
+def band(record):
+    """Half-width of the indecision band around the measured width, in cm.
+
+    An entry is undecided for an agent exactly when that agent's requirement falls inside
+    it: |w_hat - w_a| < b + z*sigma. Scanning shrinks sigma. It does not shrink b.
+    """
+    return record.bias_cm + record.z * record.sigma_cm
+
+
+@dataclass
+class StopAdvice:
+    action: str = "continue"       # done | irreducible | continue | unmeasurable
+    reason: str = ""
+    nearest_agent: object = None   # the profile that decides whether to keep looking
+    nearest_gap_cm: float = float("nan")   # |w_hat - w_a| for it
+    band_cm: float = float("nan")
+    floor_cm: float = float("nan")         # the band's limit as sigma -> 0, i.e. the bias bound
+    extra_sweeps: float = float("nan")     # predicted sweeps still needed, if reachable
+    undecided: tuple = ()
+
+    @property
+    def keep_looking(self):
+        return self.action == "continue"
+
+
+def when_to_stop(record, agents=None, cfg=None, model=None, max_sweeps=None):
+    """Should the robot keep scanning this opening, not knowing who will query it?
+
+    Three cases, and which one holds is a fact about the measurement, not a tuning knob:
+
+    done          the nearest requirement lies outside the band, so every profile already
+                  has a decisive answer. Most openings are nowhere near a profile
+                  boundary, so this fires at once and the robot moves on.
+    irreducible   the nearest requirement lies within the bias bound. sigma shrinks with
+                  scanning and b does not, so the band can never close past b: no amount
+                  of further looking will decide it. Stop now and flag it for a person --
+                  scanning here is strictly wasted effort.
+    continue      the target sigma < (d - b)/z is reachable, and extra_sweeps says roughly
+                  how many more it takes, so "keep looking" can be weighed against the
+                  rest of the survey instead of being open-ended.
+
+    The prediction treats z as fixed: it varies only between about 3.1 and 3.4 across the
+    useful range of information, so the error in extra_sweeps is small next to the
+    variation between viewpoints.
+    """
+    agents = list(AGENTS) if agents is None else list(agents)
+    reqs = {a: (AGENTS[a] if isinstance(a, str) else float(a)) for a in agents}
+    if not record.measured:
+        return StopAdvice(action="unmeasurable", reason=record.status, undecided=tuple(agents))
+
+    w, b, z, sig = record.width_cm, record.bias_cm, record.z, record.sigma_cm
+    nearest = min(reqs, key=lambda a: abs(w - reqs[a]))
+    d = abs(w - reqs[nearest])
+    unresolved = tuple(a for a in agents if abs(w - reqs[a]) < b + z * sig)
+
+    if not unresolved:
+        return StopAdvice("done", "every profile already has a decisive answer",
+                          nearest, d, b + z * sig, b, 0.0, ())
+    if d <= b:
+        return StopAdvice("irreducible",
+                          "the nearest requirement is inside the bias bound, which scanning "
+                          "cannot shrink; this one needs a tape measure or a new viewpoint",
+                          nearest, d, b + z * sig, b, float("inf"), unresolved)
+
+    # reachable: how much more information closes the band past the nearest requirement?
+    sig_target = (d - b) / z
+    V_target = 1.0 / (sig_target ** 2)
+    per_sweep_var = (record.n_trusted / record.V) if record.V > 0 and record.n_trusted else float("nan")
+    extra = max(0.0, (V_target - record.V) * per_sweep_var)
+    if max_sweeps is not None and extra > max_sweeps:
+        return StopAdvice("irreducible",
+                          f"would need about {extra:.0f} more sweeps, over the budget of {max_sweeps}",
+                          nearest, d, b + z * sig, b, extra, unresolved)
+    return StopAdvice("continue", f"about {extra:.0f} more sweeps closes it for every profile",
+                      nearest, d, b + z * sig, b, extra, unresolved)

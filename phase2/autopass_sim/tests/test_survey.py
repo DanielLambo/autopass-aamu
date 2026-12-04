@@ -76,3 +76,60 @@ def test_agent_can_be_given_in_cm():
     r = survey_feature([ob(2.7)] * 9, CFG, M)
     assert query(r, 60.0, CFG, M).outcome == "PASS"
     assert query(r, 120.0, CFG, M).outcome == "FAIL"
+
+
+# -------------------------------------------------- when has it looked enough?
+
+from autopass_sim.survey import band, when_to_stop
+
+
+def test_a_clear_opening_is_done_immediately():
+    """Most openings sit nowhere near a profile boundary; the robot should not dwell."""
+    r = survey_feature([ob(2.7)] * 4, CFG, M)        # 84.0 cm, nearest profile 2.4 cm away
+    a = when_to_stop(r, ["ada-default", "walker"], CFG, M)
+    assert a.action == "done" and not a.keep_looking and a.undecided == ()
+
+
+def test_a_requirement_inside_the_bias_bound_is_irreducible():
+    """sigma shrinks with scanning, b does not, so this can never be decided by looking."""
+    r = survey_feature([ob(0.2, sig=0.05)] * 30, CFG, M)    # 81.5 cm, ADA at 81.3, b = 0.5
+    a = when_to_stop(r, ["ada-default"], CFG, M)
+    assert a.action == "irreducible" and a.nearest_gap_cm < a.floor_cm
+    assert "tape measure" in a.reason
+
+
+def test_scanning_cannot_beat_the_bias_floor():
+    """However many sweeps, the band never closes past the bias bound."""
+    few = survey_feature([ob(0.2, sig=0.3)] * 2, CFG, M)
+    many = survey_feature([ob(0.2, sig=0.3)] * 200, CFG, M)
+    assert band(many) < band(few)
+    assert band(many) > many.bias_cm
+    assert band(many) == pytest.approx(many.bias_cm, abs=0.15)   # converged onto the floor
+
+
+def test_a_reachable_gap_says_how_many_more_sweeps():
+    r = survey_feature([ob(2.0, sig=1.5)] * 2, CFG, M)
+    a = when_to_stop(r, ["ada-default"], CFG, M)
+    assert a.action == "continue" and a.keep_looking
+    assert 0 < a.extra_sweeps < 1e4
+    assert "sweeps" in a.reason
+
+
+def test_the_prediction_is_roughly_right():
+    """Scan the predicted number of extra sweeps and the entry should come out decided."""
+    r = survey_feature([ob(2.0, sig=1.5)] * 2, CFG, M)
+    a = when_to_stop(r, ["ada-default"], CFG, M)
+    n = 2 + int(a.extra_sweeps) + 1
+    after = when_to_stop(survey_feature([ob(2.0, sig=1.5)] * n, CFG, M), ["ada-default"], CFG, M)
+    assert after.action == "done"
+
+
+def test_a_budget_converts_continue_into_stop():
+    r = survey_feature([ob(2.0, sig=1.5)] * 2, CFG, M)
+    assert when_to_stop(r, ["ada-default"], CFG, M, max_sweeps=0).action == "irreducible"
+
+
+def test_an_unmeasurable_entry_is_not_a_scanning_problem():
+    r = survey_feature([ob(0.0, psi=28.0, trusted=False, geom_ok=False)], CFG, M)
+    a = when_to_stop(r, ["ada-default"], CFG, M)
+    assert a.action == "unmeasurable" and a.reason == "bad_angle"
