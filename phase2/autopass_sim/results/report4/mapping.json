@@ -1,0 +1,12 @@
+{
+ "note": "Confirmed by the operator 2026-12-17. Group ids refer to results/report4/stop_groups.json (G1 = first group). walk_C did not visit F01 (restarted after an interruption). Ramp (F06) stops excluded from width stats. walk_F05c: transit G5 (1.5 s) dropped, same rule as walk_F05b G4.",
+ "F01":  {"walk_A": [1], "walk_B": [1]},
+ "F02":  {"walk_A": [2], "walk_B": [3], "walk_C": [2]},
+ "F03":  {"walk_A": [4], "walk_B": [6], "walk_C": [4]},
+ "F04":  {"walk_A": [6], "walk_B": [10], "walk_C": [6]},
+ "F05a": {"walk_A": [8], "walk_B": [11], "walk_C": [7]},
+ "F05b": {"walk_F05b": [1, 2, 3, 5]},
+ "F05c": {"walk_F05c": [1, 2, 3, 4, 6]},
+ "F06":  {"walk_A": [10], "walk_B": [12], "walk_C": [8]},
+ "not_visited": {"F01": ["walk_C"]}
+}

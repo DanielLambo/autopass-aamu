@@ -221,3 +221,16 @@ Code in `tools/report4/`, outputs in `results/report4/`, bags in `~/autopass/dat
   gap slab +/-0.40 m instead of a few cm (stepped facing wall), RANSAC 2 cm. Corridor mode: synthetic-wall bug fixes
   only (no dev data for it).
 - `results/report4/config.json` status FROZEN, committed before any other segment or walk was scored.
+
+## Steps 2-8 (after the freeze, `b28d6c8`)
+
+- `python3 tools/report4/p1_static.py` -> `results/report4/p1.json`, `fig_sigma_range.png` (static_F01: 1m, 2m segments; sigma_w(d), phi, B).
+- `python3 tools/report4/p2_stops.py walk_A walk_B walk_C walk_F05b walk_F05c`, `p2_views.py`, `p2_match.py`, `p2_lowview.py`
+  -> stop PNGs, `stops.json`, `stop_groups.json` (no widths). Mapping confirmed by the operator -> `results/report4/mapping.json`.
+- walk_F05c arrived later: `organize.py walk_F05c` (from `~/Downloads/walk_F05c_0.db3`), `inventory.py`, `cache.py walk_F05c`.
+- `tools/report4/run_bg.sh` (nohup, 2026-12-17 18:48): S4 `tools/report4/s4_measured.py` (38,400 episodes, 530 s,
+  `results/report4/s4/`), then S1 `tools/s1_false_pass.py --trials 20000 --looks 1 5 20 80 --K 20` for
+  fixed/bonferroni/mixture x phi {measured, 0, 0.3, 0.6} (`results/report4/s1/`). `s1_false_pass.py` gained `--K`
+  (default unchanged: max looks). Python: `~/venvs/apsim`.
+- `python3 tools/report4/p234.py` -> `p2.json`, `p3.json`, `p4.json`, `map.json`, `ramp.json`.
+- `python3 tools/report4/make_report.py` -> `summary.md`, `results.json`, `fig_width_error.png`, `fig_coverage.png`, `fig_profile_grid.png`.

@@ -1,0 +1,75 @@
+{
+ "args": {
+  "trials": 20000,
+  "looks": [
+   1,
+   5,
+   20,
+   80
+  ],
+  "phi": [
+   0.3
+  ],
+  "modes": [
+   "mixture"
+  ],
+  "d": 2.0,
+  "psi": 0.0,
+  "calib": "calib.json",
+  "rho_calib": "calib_rho.json",
+  "floor": 1.0,
+  "K": 20,
+  "out": "results/report4/s1/mixture_0.3"
+ },
+ "alpha": 0.02275013194817922,
+ "rows": [
+  {
+   "mode": "mixture",
+   "phi": 0.3,
+   "n_max": 1,
+   "d": 2.0,
+   "psi": 0.0,
+   "sigma_cm": 1.097468460528922,
+   "bias_cm": 0.5,
+   "false_pass": 0.0,
+   "se": 0.0,
+   "median_look": NaN
+  },
+  {
+   "mode": "mixture",
+   "phi": 0.3,
+   "n_max": 5,
+   "d": 2.0,
+   "psi": 0.0,
+   "sigma_cm": 1.097468460528922,
+   "bias_cm": 0.5,
+   "false_pass": 0.00065,
+   "se": 0.00018021896404096877,
+   "median_look": 4.0
+  },
+  {
+   "mode": "mixture",
+   "phi": 0.3,
+   "n_max": 20,
+   "d": 2.0,
+   "psi": 0.0,
+   "sigma_cm": 1.097468460528922,
+   "bias_cm": 0.5,
+   "false_pass": 0.00285,
+   "se": 0.0003769534122408232,
+   "median_look": 9.0
+  },
+  {
+   "mode": "mixture",
+   "phi": 0.3,
+   "n_max": 80,
+   "d": 2.0,
+   "psi": 0.0,
+   "sigma_cm": 1.097468460528922,
+   "bias_cm": 0.5,
+   "false_pass": 0.0039,
+   "se": 0.00044072610542149646,
+   "median_look": 14.5
+  }
+ ]
+}

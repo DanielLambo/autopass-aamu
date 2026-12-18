@@ -12,6 +12,7 @@ SRC = {  # name -> source file (chosen copy)
     'walk_C': DL / 'walk_C_0-003.db3',
     'walk_C_earlier': DL / 'walk_C_0(1)-006.db3',   # second distinct recording named walk_C_0.db3
     'walk_F05b': T / 'drive-download-20261217T204205Z-1-007/walk_F05b_0.db3',
+    'walk_F05c': DL / 'walk_F05c_0.db3',
 }
 def meta(db, fname):
     con = sqlite3.connect(f'file:{db}?mode=ro', uri=True); c = con.cursor()

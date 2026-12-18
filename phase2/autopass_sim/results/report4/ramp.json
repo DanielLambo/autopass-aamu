@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "walk": "walk_A",
+   "group": 10,
+   "n_low_pts": 24743,
+   "visible": true,
+   "n_inliers": 9308,
+   "slope_deg": 4.428059413251222,
+   "rise_cm": 5.441939324140549,
+   "slope_face_len_cm": 49.58402246232261,
+   "width_extent_cm": 128.35481556344806,
+   "centre_u_m": 0.5503080911577732,
+   "centre_v_m": -0.08320413894970455
+  },
+  {
+   "walk": "walk_B",
+   "group": 12,
+   "n_low_pts": 23451,
+   "visible": true,
+   "n_inliers": 6182,
+   "slope_deg": 13.39691291092436,
+   "rise_cm": 9.945076942443846,
+   "slope_face_len_cm": 35.46868012517342,
+   "width_extent_cm": 150.61114489913217,
+   "centre_u_m": 1.1732341403360333,
+   "centre_v_m": 0.030760706497992427
+  },
+  {
+   "walk": "walk_C",
+   "group": 8,
+   "n_low_pts": 11990,
+   "visible": true,
+   "n_inliers": 3761,
+   "slope_deg": 14.339703371149849,
+   "rise_cm": 11.290399298071861,
+   "slope_face_len_cm": 39.85137879067306,
+   "width_extent_cm": 119.17160316069442,
+   "centre_u_m": 1.1184889304366263,
+   "centre_v_m": -0.06985488693699068
+  }
+ ],
+ "expected": {
+  "rise_cm": 8.9,
+  "slope_face_cm": 30.5,
+  "width_cm": 73.7,
+  "slope_deg": 17.0
+ },
+ "method": "post-hoc (not frozen): RANSAC plane tilted 5-40 deg in points 1.5-15 cm above floor, 0.3-2.5 m ahead, |v|<0.8 m; rise = p95-p5 height of inliers + 1.5 cm cut"
+}

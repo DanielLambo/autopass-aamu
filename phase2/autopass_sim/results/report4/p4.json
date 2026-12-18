@@ -1,0 +1,241 @@
+{
+ "alpha": 0.05,
+ "z_alpha": 1.6448536269514715,
+ "route_alpha": 0.0125,
+ "grid": {
+  "F01": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FLAG",
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  },
+  "F02": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  },
+  "F03": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FLAG",
+    "truth": "PASS"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  },
+  "F04": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FAIL",
+    "truth": "PASS"
+   },
+   "ada_default": {
+    "verdict": "FLAG",
+    "truth": "PASS"
+   },
+   "manual_wheelchair": {
+    "verdict": "FLAG",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  },
+  "F05a": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FLAG",
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   }
+  },
+  "F05b": {
+   "hospital_bed": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  },
+  "F05c": {
+   "hospital_bed": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "PASS",
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "manual_wheelchair": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "truth": "PASS"
+   }
+  }
+ },
+ "counts": {
+  "wrong_PASS": 8,
+  "wrong_FAIL": 1,
+  "FLAG": 5,
+  "correct_PASS": 16,
+  "correct_FAIL": 5,
+  "no_entry": 0
+ },
+ "route": [
+  "F01",
+  "F02",
+  "F04",
+  "F05a"
+ ],
+ "route_query": {
+  "hospital_bed": {
+   "per_feature": {
+    "F01": "FAIL",
+    "F02": "FAIL",
+    "F04": "FAIL",
+    "F05a": "FAIL"
+   },
+   "verdict": "FAIL",
+   "truth": "FAIL",
+   "z_route": 3.4558819204738205
+  },
+  "power_wheelchair": {
+   "per_feature": {
+    "F01": "FLAG",
+    "F02": "PASS",
+    "F04": "FAIL",
+    "F05a": "FLAG"
+   },
+   "verdict": "FAIL",
+   "truth": "FAIL",
+   "z_route": 3.4558819204738205
+  },
+  "ada_default": {
+   "per_feature": {
+    "F01": "PASS",
+    "F02": "PASS",
+    "F04": "FLAG",
+    "F05a": "PASS"
+   },
+   "verdict": "FLAG",
+   "truth": "FAIL",
+   "z_route": 3.4558819204738205
+  },
+  "manual_wheelchair": {
+   "per_feature": {
+    "F01": "PASS",
+    "F02": "PASS",
+    "F04": "FLAG",
+    "F05a": "PASS"
+   },
+   "verdict": "FLAG",
+   "truth": "FAIL",
+   "z_route": 3.4558819204738205
+  },
+  "walker": {
+   "per_feature": {
+    "F01": "PASS",
+    "F02": "PASS",
+    "F04": "PASS",
+    "F05a": "PASS"
+   },
+   "verdict": "PASS",
+   "truth": "FAIL",
+   "z_route": 3.4558819204738205
+  }
+ },
+ "single_feature_z": {
+  "F01": 2.966893662445405,
+  "F02": 3.2902209880459696,
+  "F03": 2.9820664962674392,
+  "F04": 3.1270391976263165,
+  "F05a": 2.996809950198548,
+  "F05b": 3.0258502266622633,
+  "F05c": 3.329554569127457
+ }
+}

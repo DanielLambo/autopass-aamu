@@ -82,6 +82,7 @@ def main():
     ap.add_argument("--calib", default="calib.json")
     ap.add_argument("--rho-calib", default="calib_rho.json")
     ap.add_argument("--floor", type=float, default=1.0)
+    ap.add_argument("--K", type=int, default=None, help="Bonferroni K (default: max looks)")
     ap.add_argument("--out", default="results_shield")
     a = ap.parse_args()
 
@@ -94,7 +95,7 @@ def main():
         for phi in a.phi:
             for n in a.looks:
                 r = run_case(model, mode, phi, n, a.trials, a.d, a.psi,
-                             np.random.default_rng(hash((mode, phi, n)) % 2**32), shield_K=max(a.looks))
+                             np.random.default_rng(hash((mode, phi, n)) % 2**32), shield_K=a.K or max(a.looks))
                 rows.append(r)
                 print(f"{mode:>11} {phi:>5.1f} {n:>6} {r['false_pass']:>11.4f} "
                       f"{r['se']:>8.4f} {r['median_look']:>12.1f}", flush=True)
