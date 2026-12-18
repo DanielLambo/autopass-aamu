@@ -1,0 +1,9 @@
+id,feature,geometry,mode,try1_cm,try2_cm,mean_cm,note
+F01,Lab entrance door,gap in a facing wall,gap,85.09,86.36,85.725,measured in inches (33.5 / 34.0 in); door left in same position
+F02,Gap between two cabinets,two side walls (corridor),corridor,98,99,98.5,
+F03,Block-wall opening 1st floor,gap in a facing wall,gap,88,87,87.5,
+F04,Cage entrance gate,gap between two posts,gap,86,87,86.5,
+F05a,Panel hallway narrow,two side walls (corridor),corridor,65,66,65.5,
+F05b,Panel hallway middle,two side walls (corridor),corridor,78,79,78.5,
+F05c,Panel hallway wide,two side walls (corridor),corridor,84,85,84.5,bag walk_F05c not downloaded
+F06,Cardboard wedge ramp (bonus),ramp: 29 in wide 3.5 in rise 12 in slope face,ramp,,,,visibility and rough rise/slope only; not in width stats

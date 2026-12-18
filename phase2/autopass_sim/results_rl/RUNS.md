@@ -188,3 +188,36 @@ Outputs: `plan_5081.json`, `go2_v2A_5081_{faithful,straight}.mp4` (25 fps, ~36 s
 `trajectory_*.csv`, `walkability_*.json`, `walk_paths_5081.png` (`python gui/plot_walk.py`).
 GPU PhysX is not bit-reproducible: rerunning `straight` gave 36.8 s instead of 37.1 s with the same contacts
 and clearance.
+
+# Report 4: real Go2 bags, 2026-12-17 (branch `report4-seq`)
+
+Real data, not simulated. Python: system `/usr/bin/python3` (numpy 1.26.4, scipy 1.15.3, rosbags), no ROS sourced.
+Code in `tools/report4/`, outputs in `results/report4/`, bags in `~/autopass/data/2026-12-17/` (gitignored; only
+`ground_truth.csv`, `manifest.csv` are force-added).
+
+## Step -1: data found in ~/Downloads
+
+- Loose (Drive-renamed): `walk_A_0-002.db3`, `walk_B_0-004.db3`, `walk_C_0-003.db3`, `walk_C_0(1)-006.db3`.
+- Drive zips `drive-download-20261217T204205Z-1-005.zip` (static_F01_0.db3), `-007.zip` (walk_F05b_0.db3); listed with
+  `unzip -l`, extracted with `unzip -n` into `~/Downloads/tmp_extract_20261217/`.
+- Not found: parts -001/-006?/-008 zips, any `metadata.yaml`, any `.log`, `walk_F05c`, `walk_C_interrupted` (by that name), `static_F02`.
+- `walk_C_0(1)` is a different recording (starts 10 min before `walk_C_0`, 449 s) -- probably the renamed-folder
+  walk_C_interrupted. Kept the larger `walk_C_0-003.db3` as walk_C; copied the other as `walk_C_earlier/` (unused).
+- `python3 tools/report4/organize.py` -- copies (never moves) into `data/2026-12-17/<name>/<name>_0.db3` and writes a
+  RECONSTRUCTED v4 `metadata.yaml` from each db3's topics/messages tables.
+
+## Step 0: inventory
+
+- `python3 tools/report4/inventory.py` -> `data/2026-12-17/manifest.csv` (sha256, sqlite quick_check, rosbags open,
+  first+last message of every topic deserialised). All 6 bags ok.
+- `python3 tools/report4/cache.py static_F01 walk_F05b walk_A walk_B walk_C` -> `data/2026-12-17/cache/*.npz`
+  (deskewed points with the 10,000 zero points/msg stripped, odom; relative bag receive time).
+
+## Step 1: estimator frozen on the dev segment
+
+- static_F01 has two still segments (2-51 s at ~1.35 m base-to-wall = "1m", 70-131 s at ~2.1 m = "2m"); the bag
+  ends while walking back, so there is no 3 m segment.
+- `python3 tools/report4/dev_check.py` on static_F01 2m only. Changes made on dev before freezing (tape not consulted):
+  gap slab +/-0.40 m instead of a few cm (stepped facing wall), RANSAC 2 cm. Corridor mode: synthetic-wall bug fixes
+  only (no dev data for it).
+- `results/report4/config.json` status FROZEN, committed before any other segment or walk was scored.

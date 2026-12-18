@@ -1,0 +1,124 @@
+{
+ "status": "FROZEN",
+ "dev_segment": {
+  "bag": "static_F01",
+  "segment": "2m",
+  "t_rel_s": [
+   70,
+   131
+  ]
+ },
+ "sweep_msgs": 7,
+ "seed": 0,
+ "voxel_m": 0.02,
+ "ransac_thr_m": 0.02,
+ "ransac_iters": 300,
+ "band_m": [
+  0.15,
+  1.0
+ ],
+ "floor": {
+  "u_min": 0.3,
+  "u_max": 2.5,
+  "v_abs": 1.0,
+  "z_below_base": -0.03,
+  "min_pts": 30
+ },
+ "gap": {
+  "box": {
+   "u_min": 0.3,
+   "u_max": 4.5,
+   "v_abs": 2.5
+  },
+  "max_normal_deg": 40,
+  "min_wall_inliers": 30,
+  "min_slab_pts": 20,
+  "iso_radius_m": 0.04,
+  "iso_min_neighbours": 2,
+  "min_gap_m": 0.4,
+  "max_gap_m": 2.0,
+  "window_m": 0.8,
+  "slab_half_m": 0.4,
+  "slab_note": "dev segment shows a stepped facing wall (left face ~35 cm in front of right face); a few-cm slab misses one jamb, so width = narrowest lateral clearance within +/-40 cm of the dominant facing plane"
+ },
+ "corridor": {
+  "box": {
+   "u_min": 0.3,
+   "u_max": 3.5,
+   "v_abs": 1.5
+  },
+  "v_min": 0.05,
+  "max_dir_deg": 30,
+  "min_wall_inliers": 15,
+  "min_overlap_m": 0.2,
+  "max_lines": 6,
+  "removal_m": 0.06
+ },
+ "stops": {
+  "speed_thr_mps": 0.05,
+  "min_dur_s": 2.0,
+  "speed_dt_s": 0.5,
+  "trim_s": 0.25
+ },
+ "static_segments": {
+  "speed_thr_mps": 0.05,
+  "min_dur_s": 10.0,
+  "trim_s": 1.0
+ },
+ "lidar_offset_base_m": [
+  0.282,
+  0.0,
+  0.0
+ ],
+ "scatter": {
+  "range_bins_m": [
+   0.5,
+   2,
+   4,
+   8
+  ],
+  "plane_window_m": 0.05
+ },
+ "uncertainty": {
+  "sigma_model": "sigma_w(d) = a*d^p fitted (log-log least squares) to the per-sweep width SD of each static segment, d = base-to-wall-plane distance",
+  "phi_rule": "mean of per-segment lag-1 autocorrelation of per-sweep widths, clipped to [0, 0.95]",
+  "B_rule": "max |mean width - tape| over static segments",
+  "fusion": "mean of per-sweep widths in the window; SE = sigma_w(d_mean)/sqrt(n) * sqrt((1+phi)/(1-phi)); across walks inverse-variance on SE",
+  "interval": "fused +/- (z*SE + B), z = 1.0 (68%) and 1.96 (95%)"
+ },
+ "mode_by_geometry": {
+  "gap in a facing wall": "gap",
+  "gap between two posts": "gap",
+  "two side walls (corridor)": "corridor"
+ },
+ "frozen_at": "2026-12-17T18:36:47",
+ "frozen_note": "Estimator and thresholds frozen on the dev segment (static_F01 2m, t=70-131 s) only. Changes made on dev before freezing: (1) gap slab widened from a few cm to +/-0.40 m (stepped facing wall), (2) RANSAC threshold 3->2 cm; corridor mode had no dev data (no static_F02 bag) and was fixed only for code bugs on synthetic walls. Tape was not used to choose any value.",
+ "widthest_sha256": "474f939d2d2e810d18238cdb7a8bbccc4a1006cbbb1e7eb7b50d3fd151e3609c",
+ "window_fusion": {
+  "detect_min_frac": 0.5,
+  "estimate": "mean of per-sweep widths that returned a value",
+  "sweep_must_lie_inside_window": true
+ },
+ "p3_z": {
+  "68": 1.0,
+  "95": 1.96
+ },
+ "p4": {
+  "alpha": 0.05,
+  "shield_mode": "mixture",
+  "profiles_cm": {
+   "hospital_bed": 106.7,
+   "power_wheelchair": 86.4,
+   "ada_default": 81.3,
+   "manual_wheelchair": 76.2,
+   "walker": 66.0
+  },
+  "route": [
+   "F01",
+   "F02",
+   "F04",
+   "F05a"
+  ],
+  "method": "autopass_sim.survey.survey_feature on one Obs per sweep (m=width cm, sig=sigma_w(d) cm, b=B, trusted=True) pooled over walks, Config(protocol='trusted', shield_mode='mixture', z=Phi^-1(1-alpha) so alpha_from_z(z)=alpha, ar1_phi=phi, agent_w=0, default n_tune/sigma_ref), survey.query per profile; route query: same with n_route_features=len(route) (route_alpha = alpha/n). Tape truth: PASS iff tape > requirement."
+ }
+}

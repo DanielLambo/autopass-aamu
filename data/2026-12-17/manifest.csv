@@ -1,0 +1,8 @@
+bag,status,duration_s,size_bytes,cloud,cloud_deskewed,imu,robot_odom,cloud_hz,sqlite_quick_check,metadata,file,sha256
+static_F01,ok,149.15,1137573888,2291,2291,37306,22471,15.36,ok,reconstructed,static_F01/static_F01_0.db3,d9d06b7552179ea400cb767f9c9e81c5323a869418c345e279e1e09ac8479e30
+walk_A,ok,479.36,3714179072,7346,7346,119944,71692,15.32,ok,reconstructed,walk_A/walk_A_0.db3,b48a1b2527695c254b5371db37f372784e008129a79dc79f214566fbabba3fac
+walk_B,ok,449.46,3483430912,6879,6879,112371,67198,15.31,ok,reconstructed,walk_B/walk_B_0.db3,ad596f30813938a32ea6784afd800d17ffe54676b29d44dd5247bee8064a8cf0
+walk_C,ok,449.36,3447394304,6861,6861,112389,67371,15.27,ok,reconstructed,walk_C/walk_C_0.db3,b10c4bd9d8e5ac4aa0756fdc22a02f3b8160160744fcca32b81098238b3e54ae
+walk_C_earlier,ok,449.35,3421175808,6850,6850,112368,67474,15.24,ok,reconstructed,walk_C_earlier/walk_C_earlier_0.db3,1d5e8f4b2cc72cc4c44d4023e8a7407696faa1a99c1bc5e8120bb86326fa8807
+walk_F05b,ok,119.33,905539584,1825,1825,29836,17856,15.29,ok,reconstructed,walk_F05b/walk_F05b_0.db3,29d7a14b0802202a84a17ba855f49f1d26e850b488a764b2623b641a8a9ee4b2
+walk_F05c,MISSING,,,,,,,,,,,
