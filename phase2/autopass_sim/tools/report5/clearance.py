@@ -16,7 +16,7 @@ import numpy as np
 
 CFG = dict(h_obst=[0.08, 1.5], u=[0.2, 4.5], v_abs=2.2, yaw_deg=[-25, 25, 1.0], bin_m=0.02, smooth_bins=3, face_half_m=0.05,
            u_bin_m=0.10, min_support_bins=4, min_face_pts=25, min_peak_frac=0.04, gap_m=[0.40, 2.0], ray_margin_m=0.05, min_overlap_m=0.30, end_skip_m=0.08,
-           max_inside_frac=0.03, inside_margin_m=0.08, face_max_skew_deg=8.0, boot=40, seed=0, split_tol_cm=5.0, boot_tol_cm=2.5,
+           max_inside_frac=0.03, inside_margin_m=0.08, face_max_skew_deg=8.0, along_half_m=[0.15, 0.12, 0.10, 0.08, 0.06], boot=40, seed=0, split_tol_cm=5.0, boot_tol_cm=2.5,
            low_top_m=0.60, bands_m=[[0.08, 0.30], [0.30, 0.60], [0.60, 1.20]], floor=dict(u=[0.3, 2.5], v_abs=1.0, below=-0.03, min_pts=30))
 
 
@@ -44,12 +44,23 @@ def _faces(X, th, cfg):
     return a, b, out
 
 
+def _runs_along(a, b, f, cfg):
+    """Does the face really run along this axis? Free line fit started from a wide window: a slice cut across a skewed panel
+    rotates onto the panel and shows its true slope, a real face stays put."""
+    off, k = f[0], 0.0
+    for half in cfg['along_half_m']:
+        m = (np.abs(b - off - k * (a - (f[2] + f[3]) / 2)) < half) & (a > f[2] + cfg['end_skip_m']) & (a < f[3] + 0.05)   # same corner skip as _refine
+        if m.sum() < 8: return False
+        A = np.c_[np.ones(m.sum()), a[m] - (f[2] + f[3]) / 2]; off, k = np.linalg.lstsq(A, b[m], rcond=None)[0]
+    return abs(k) <= math.tan(math.radians(cfg['face_max_skew_deg']))
+
+
 def _find_pair(X, cfg):
     best = None; y0, y1, dy = cfg['yaw_deg']
     for th in np.radians(np.arange(y0, y1 + 1e-9, dy)):
         a, b, F = _faces(X, th, cfg)
         if len(F) < 2: continue
-        top = max(f[4] for f in F); F = [f for f in F if f[4] >= cfg['min_peak_frac'] * top]
+        ok = {}; top = max(f[4] for f in F); F = [f for f in F if f[4] >= cfg['min_peak_frac'] * top]
         for r in F:
             for l in F:
                 w = l[0] - r[0]
@@ -64,7 +75,10 @@ def _find_pair(X, cfg):
                 sharp = 1 / (l[5] + r[5])                              # tightest faces: axis parallel to them
                 cand = dict(th=float(th), l=l, r=r, w=w, sharp=sharp, inside=inside, u=(u0, u1), pts=l[1] + r[1])
                 # narrowest pair wins; among near-equal widths (within 8 cm) the sharpest, best-supported axis wins
-                if best is None or w < best['w'] - 0.08 or (w < best['w'] + 0.08 and sharp * math.sqrt(cand['pts']) > best['sharp'] * math.sqrt(best['pts'])): best = cand
+                if best is None or w < best['w'] - 0.08 or (w < best['w'] + 0.08 and sharp * math.sqrt(cand['pts']) > best['sharp'] * math.sqrt(best['pts'])):
+                    for f in (l, r):
+                        if f[0] not in ok: ok[f[0]] = _runs_along(a, b, f, cfg)
+                    if ok[l[0]] and ok[r[0]]: best = cand
     return best
 
 

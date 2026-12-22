@@ -1,6 +1,7 @@
 """Synthetic check of the v2 clearance estimator against Report 4's v1. SYNTHETIC scenes only: this tests the logic, not the robot.
 Scenes: knee-high free-standing panels with tall room walls behind them, cabinet gaps, full-height corridors.
-dev seeds 0-59 (used while writing the code); test seeds 1000-1299 (run once, after the config was fixed)."""
+dev seeds 0-59 (used while writing the code); test seeds 1000-1299 (run once on the first frozen config, commit 51099ef);
+test2 seeds 2000-2299 (run once on the final config, after the face-direction check was added from the real F05b stops)."""
 import json, math, sys
 from pathlib import Path
 import numpy as np
@@ -49,7 +50,7 @@ def summ(rows, k):
 
 
 if __name__ == '__main__':
-    which = sys.argv[1]; rows = run(range(60) if which == 'dev' else range(1000, 1300)); S = {k: summ(rows, k) for k in ('all', 'panels', 'cabinets', 'walls')}
+    which = sys.argv[1]; rows = run({'dev': range(60), 'test': range(1000, 1300), 'test2': range(2000, 2300)}[which]); S = {k: summ(rows, k) for k in ('all', 'panels', 'cabinets', 'walls')}
     for k, v in S.items(): print(k, json.dumps(v))
     if which == 'dev': [print(r) for r in rows if r['v2'] is None or abs(r['v2'] - r['true']) > 4][:20]
     json.dump(dict(set=which, cfg=CFG, summary=S, rows=rows), open(OUT / f'synthetic_{which}.json', 'w'), indent=1)

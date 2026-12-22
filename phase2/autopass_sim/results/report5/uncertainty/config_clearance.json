@@ -30,6 +30,13 @@
  "max_inside_frac": 0.03,
  "inside_margin_m": 0.08,
  "face_max_skew_deg": 8.0,
+ "along_half_m": [
+  0.15,
+  0.12,
+  0.1,
+  0.08,
+  0.06
+ ],
  "boot": 40,
  "seed": 0,
  "split_tol_cm": 5.0,
