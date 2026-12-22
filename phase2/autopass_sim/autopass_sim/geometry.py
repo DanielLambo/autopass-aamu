@@ -42,3 +42,31 @@ def segment_hits_grid(p0, p1, free, res, step=0.05):
     if (ij[:, 0] < 0).any() or (ij[:, 1] < 0).any() or (ij[:, 0] >= w).any() or (ij[:, 1] >= h).any():
         return False
     return bool(free[ij[:, 1], ij[:, 0]].all())
+
+
+raycast_np = raycast
+try:                                    # optional: same arithmetic, compiled (numba)
+    from numba import njit
+
+    @njit(cache=True)
+    def _raycast(ox, oy, dirs, segs):
+        out = np.empty(len(dirs))
+        for i in range(len(dirs)):
+            dx, dy, best = dirs[i, 0], dirs[i, 1], np.inf
+            for j in range(len(segs)):
+                px, py = segs[j, 0], segs[j, 1]
+                ex, ey = segs[j, 2] - px, segs[j, 3] - py
+                den = dx * ey - dy * ex
+                if abs(den) > 1e-12:
+                    qx, qy = px - ox, py - oy
+                    t = (qx * ey - qy * ex) / den
+                    u = (qx * dy - qy * dx) / den
+                    if t > 1e-6 and 0.0 <= u <= 1.0 and t < best:
+                        best = t
+            out[i] = best
+        return out
+
+    def raycast(origin, dirs, segs):    # noqa: F811
+        return _raycast(float(origin[0]), float(origin[1]), np.ascontiguousarray(dirs, dtype=np.float64), segs)
+except ImportError:
+    pass

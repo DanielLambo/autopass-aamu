@@ -28,8 +28,13 @@ from torch.distributions import Categorical
 
 # ---------------------------------------------------------------- vectorised env (subprocesses)
 def _worker(remote, kw, seed):
-    from autopass_rl.env import AutoPassEnv
-    env = AutoPassEnv(**kw)
+    kw = dict(kw)
+    if "robot" in kw:                             # Report 5: measured noise / robot-available information
+        from autopass_rl.robot_env import RobotEnv
+        env = RobotEnv(**kw.pop("robot"), **kw)
+    else:
+        from autopass_rl.env import AutoPassEnv
+        env = AutoPassEnv(**kw)
     ep = 0
     obs, info = env.reset(seed=seed)
     R = C = 0.0
@@ -118,6 +123,8 @@ def main():
     ap.add_argument("--budget-dist", action="store_true",
                     help="sample scan_budget per episode from env.BUDGET_DIST_V2 (None .4, 30/20/12 .2 each)")
     ap.add_argument("--hide-wA", action="store_true", help="ablation: zero the w_A observation feature")
+    ap.add_argument("--robot", default=None, metavar="JSON",
+                    help="train in RobotEnv with these keyword arguments (see tools/report5/rl_configs.py)")
     ap.add_argument("--agents", default="profiles", choices=["profiles", "uniform"])
     ap.add_argument("--cost-limit", type=float, default=0.01, help="d: allowed expected unsafe commits/episode")
     ap.add_argument("--lam-lr", type=float, default=0.05)
@@ -137,7 +144,8 @@ def main():
     torch.set_num_threads(1)
 
     from autopass_rl.env import BUDGET_DIST_V2
-    venv = VecEnv(a.envs, dict(shield=a.shield, agents=a.agents, shield_mode=a.shield_mode,
+    extra = dict(robot=json.loads(a.robot)) if a.robot else {}
+    venv = VecEnv(a.envs, dict(**extra, shield=a.shield, agents=a.agents, shield_mode=a.shield_mode,
                                budget_dist=BUDGET_DIST_V2 if a.budget_dist else None,
                                hide_wA=a.hide_wA), a.seed)
     obs, mask = venv.init()

@@ -1,0 +1,282 @@
+{
+ "noise": {
+  "a": 0.9327424154720753,
+  "p": 1.2636073594754982,
+  "B": 5.262369194286677,
+  "phi": 0.07430575194072017
+ },
+ "alpha": 0.05,
+ "looks": 40,
+ "rows": [
+  {
+   "topology": "hall",
+   "N": 1,
+   "M": 1,
+   "method": "per opening",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 1,
+   "M": 1,
+   "method": "split over route",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 1,
+   "M": 1,
+   "method": "split over map",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 2,
+   "M": 2,
+   "method": "per opening",
+   "wrong": 0.0302,
+   "se": 0.0012101231342305624,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 2,
+   "M": 2,
+   "method": "split over route",
+   "wrong": 0.0302,
+   "se": 0.0012101231342305624,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 2,
+   "M": 2,
+   "method": "split over map",
+   "wrong": 0.013,
+   "se": 0.0008009681641613479,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 4,
+   "M": 4,
+   "method": "per opening",
+   "wrong": 0.05755,
+   "se": 0.0016467847081510078,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 4,
+   "M": 4,
+   "method": "split over route",
+   "wrong": 0.05755,
+   "se": 0.0016467847081510078,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 4,
+   "M": 4,
+   "method": "split over map",
+   "wrong": 0.01235,
+   "se": 0.0007809442201591609,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 8,
+   "M": 8,
+   "method": "per opening",
+   "wrong": 0.11,
+   "se": 0.0022124646889837584,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 8,
+   "M": 8,
+   "method": "split over route",
+   "wrong": 0.11,
+   "se": 0.0022124646889837584,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 8,
+   "M": 8,
+   "method": "split over map",
+   "wrong": 0.01025,
+   "se": 0.0007122126613589512,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 16,
+   "M": 16,
+   "method": "per opening",
+   "wrong": 0.2088,
+   "se": 0.002874043841001734,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 16,
+   "M": 16,
+   "method": "split over route",
+   "wrong": 0.2088,
+   "se": 0.002874043841001734,
+   "trials": 20000
+  },
+  {
+   "topology": "hall",
+   "N": 16,
+   "M": 16,
+   "method": "split over map",
+   "wrong": 0.01135,
+   "se": 0.0007490386338500839,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 1,
+   "M": 1,
+   "method": "per opening",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 1,
+   "M": 1,
+   "method": "split over route",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 1,
+   "M": 1,
+   "method": "split over map",
+   "wrong": 0.01515,
+   "se": 0.0008637267363003186,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 2,
+   "M": 4,
+   "method": "per opening",
+   "wrong": 0.0302,
+   "se": 0.0012101231342305624,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 2,
+   "M": 4,
+   "method": "split over route",
+   "wrong": 0.01915,
+   "se": 0.0009691046770086295,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 2,
+   "M": 4,
+   "method": "split over map",
+   "wrong": 0.00585,
+   "se": 0.0005392484353245728,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 4,
+   "M": 10,
+   "method": "per opening",
+   "wrong": 0.05755,
+   "se": 0.0016467847081510078,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 4,
+   "M": 10,
+   "method": "split over route",
+   "wrong": 0.0253,
+   "se": 0.001110403305110355,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 4,
+   "M": 10,
+   "method": "split over map",
+   "wrong": 0.00445,
+   "se": 0.0004706483559941541,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 8,
+   "M": 22,
+   "method": "per opening",
+   "wrong": 0.11,
+   "se": 0.0022124646889837584,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 8,
+   "M": 22,
+   "method": "split over route",
+   "wrong": 0.0291,
+   "se": 0.0011885535326606035,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 8,
+   "M": 22,
+   "method": "split over map",
+   "wrong": 0.00345,
+   "se": 0.0004146141278345445,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 16,
+   "M": 46,
+   "method": "per opening",
+   "wrong": 0.2088,
+   "se": 0.002874043841001734,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 16,
+   "M": 46,
+   "method": "split over route",
+   "wrong": 0.0387,
+   "se": 0.0013638605133957065,
+   "trials": 20000
+  },
+  {
+   "topology": "rooms",
+   "N": 16,
+   "M": 46,
+   "method": "split over map",
+   "wrong": 0.0038,
+   "se": 0.0004350609152750911,
+   "trials": 20000
+  }
+ ]
+}

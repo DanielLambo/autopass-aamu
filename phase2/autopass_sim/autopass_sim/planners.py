@@ -12,8 +12,8 @@ import numpy as np
 from .geometry import segment_hits_grid
 
 SQ2 = np.sqrt(2.0)
-NBRS = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
-        (1, 1, SQ2), (1, -1, SQ2), (-1, 1, SQ2), (-1, -1, SQ2)]
+NBRS = ((1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+        (1, 1, SQ2), (1, -1, SQ2), (-1, 1, SQ2), (-1, -1, SQ2))
 
 
 def free_with_blocked(world, blocked):
@@ -45,6 +45,8 @@ def seg_cost(p0, p1, cost, res, step=0.05):
     if L == 0:
         return 0.0
     n = max(2, int(np.ceil(L / step)) + 1)
+    if _seg_mean is not None:
+        return L * _seg_mean(p0[0], p0[1], p1[0], p1[1], n, cost, res)
     pts = p0 + (p1 - p0) * np.linspace(0, 1, n)[:, None]
     ij = np.clip(np.floor(pts / res).astype(int), 0, [cost.shape[1] - 1, cost.shape[0] - 1])
     return L * float(cost[ij[:, 1], ij[:, 0]].mean())
@@ -79,21 +81,16 @@ def shortcut(path, free, cost, res):
     return np.array(out)
 
 
-def astar(world, start, goal, cost, free=None):
-    free = world.free if free is None else free
-    res = world.res
+def _search(free, cost, res, sx, sy, gx, gy):
+    """A* over the 8-connected grid. Returns (cost-to-come, parent index) arrays."""
     ny, nx = free.shape
-    s, g = _cell(start, res), _cell(goal, res)
-    if not (free[s[1], s[0]] and free[g[1], g[0]]):
-        return None
-    gx, gy = g
     dist = np.full((ny, nx), np.inf)
-    parent = -np.ones((ny, nx), dtype=np.int64)
-    dist[s[1], s[0]] = 0.0
-    openq = [(0.0, s[0], s[1])]
+    parent = np.full((ny, nx), -1, dtype=np.int64)
+    dist[sy, sx] = 0.0
+    openq = [(0.0, sx, sy)]
     while openq:
         f, x, y = heapq.heappop(openq)
-        if (x, y) == g:
+        if x == gx and y == gy:
             break
         dxy = dist[y, x]
         if f - np.hypot(x - gx, y - gy) * res > dxy + 1e-9:
@@ -108,6 +105,57 @@ def astar(world, start, goal, cost, free=None):
                     dist[yy, xx] = nd
                     parent[yy, xx] = y * nx + x
                     heapq.heappush(openq, (nd + np.hypot(xx - gx, yy - gy) * res, xx, yy))
+    return dist, parent
+
+
+_search_py = _search
+try:                                                   # same code, compiled; numba is optional
+    from numba import njit
+    _search = njit(cache=True)(_search)
+
+    @njit(cache=True)
+    def _flood(free, res, sx, sy):
+        """Unit-cost grid distance from one cell to every free cell (same moves as _search)."""
+        ny, nx = free.shape
+        dist = np.full((ny, nx), np.inf)
+        dist[sy, sx] = 0.0
+        openq = [(0.0, sx, sy)]
+        while openq:
+            d, x, y = heapq.heappop(openq)
+            if d > dist[y, x]:
+                continue
+            for ddx, ddy, w in NBRS:
+                xx, yy = x + ddx, y + ddy
+                if 0 <= xx < nx and 0 <= yy < ny and free[yy, xx]:
+                    if ddx and ddy and not (free[y, xx] and free[yy, x]):
+                        continue
+                    if d + w * res < dist[yy, xx]:
+                        dist[yy, xx] = d + w * res
+                        heapq.heappush(openq, (dist[yy, xx], xx, yy))
+        return dist
+
+    @njit(cache=True)
+    def _seg_mean(x0, y0, x1, y1, n, cost, res):
+        t = 0.0
+        for k in range(n):
+            f = 1.0 if k == n - 1 else k * (1.0 / (n - 1))      # same rounding as np.linspace
+            i = min(max(int(np.floor((x0 + (x1 - x0) * f) / res)), 0), cost.shape[1] - 1)
+            j = min(max(int(np.floor((y0 + (y1 - y0) * f) / res)), 0), cost.shape[0] - 1)
+            t += cost[j, i]
+        return t / n
+except ImportError:
+    _flood = _seg_mean = None
+
+
+def astar(world, start, goal, cost, free=None):
+    free = world.free if free is None else free
+    res = world.res
+    ny, nx = free.shape
+    s, g = _cell(start, res), _cell(goal, res)
+    if not (free[s[1], s[0]] and free[g[1], g[0]]):
+        return None
+    gx, gy = g
+    dist, parent = _search(free, np.asarray(cost, float), res, s[0], s[1], gx, gy)
     if not np.isfinite(dist[gy, gx]):
         return None
     cells, k = [], gy * nx + gx

@@ -24,7 +24,7 @@ from gymnasium import spaces
 from autopass_sim.world import make_world
 from autopass_sim.observability import ObsModel
 from autopass_sim.mission import Config, _observe
-from autopass_sim.planners import astar, free_with_blocked, path_length, resample
+from autopass_sim.planners import astar, free_with_blocked, path_length, resample, _flood
 from autopass_sim.sensor import view_geometry, jambs_visible
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
@@ -34,6 +34,9 @@ def distance_field(free, res, goal):
     """Grid distance (m) from every free cell to the goal cell: same 8-neighbour moves,
     unit cost and no-corner-cutting rule as planners.astar. inf where unreachable/blocked."""
     ny, nx = free.shape
+    if _flood is not None:
+        gx, gy = int(goal[0] / res), int(goal[1] / res)
+        return _flood(free, res, gx, gy) if free[gy, gx] else np.full((ny, nx), np.inf)
     idx = np.arange(nx * ny).reshape(ny, nx)
     rows, cols, wts = [], [], []
     for dx, dy, w in ((1, 0, 1.0), (0, 1, 1.0), (1, 1, np.sqrt(2)), (1, -1, np.sqrt(2))):
@@ -132,7 +135,8 @@ class AutoPassEnv(gym.Env):
         self.rejected = set()
         self.t, self.sim_time, self.path_len, self.scans = 0, 0.0, 0.0, 0
         self.shield_blocks = 0
-        self.free_near = free_with_blocked(self.world, {d.id for d in self.world.doors})  # start side only
+        self.pworld = self._planning_world()
+        self.free_near = free_with_blocked(self.pworld, {d.id for d in self.world.doors})  # start side only
         self.vp = {}                      # (i, k) -> reachable viewpoint position or None
         for i, d in enumerate(self.doors):
             for k in range(K):
@@ -141,15 +145,28 @@ class AutoPassEnv(gym.Env):
         self.field = {}
         for i, d in enumerate(self.doors):
             others = {o.id for o in self.world.doors if o.id != d.id}
-            fr = free_with_blocked(self.world, others)
+            fr = free_with_blocked(self.pworld, others)
             gc = (np.floor(self.world.goal / self.world.res) + 0.5) * self.world.res
             self.field[i] = (distance_field(fr, self.world.res, self.world.goal) +
                              float(np.linalg.norm(self.world.goal - gc)), fr)
         self.goto_cache = {}              # (start x, y rounded to 1 cm, door i, viewpoint k) -> path
         self.route = {i: self._route_len(i) for i in range(len(self.doors))}
-        _observe(self.world, self.pos, self.srng, self.cfg, self.model, self.memory, None)
+        self._sense(self.pos)
         self.scans += 1
         return self._obs(), self._info(outcome=None, cost=0.0)
+
+    def _sense(self, pos):
+        """One 0.5 s sweep from pos, appended to memory. RobotEnv overrides this."""
+        _observe(self.world, pos, self.srng, self.cfg, self.model, self.memory, None)
+
+    def _planning_world(self):
+        """The floor plan the planner sees. Here it is the true world, opening widths included
+        (see robot_env.py for the version that does not leak them)."""
+        return self.world
+
+    def open_doors(self):
+        """Doors a policy may still act on."""
+        return [i for i, d in enumerate(self.doors) if d.id not in self.rejected]
 
     def _snap(self, p):
         """Nearest free start-side cell within 0.3 m of p, or None."""
@@ -184,7 +201,7 @@ class AutoPassEnv(gym.Env):
     def _commit_path(self, i):
         """Exact A* path through door i (other doors blocked), for the executed COMMIT."""
         fr = self.field[i][1] if self.field.get(i) is not None else \
-            free_with_blocked(self.world, {d.id for d in self.world.doors if d.id != self.doors[i].id})
+            free_with_blocked(self.pworld, {d.id for d in self.world.doors if d.id != self.doors[i].id})
         p = astar(self.world, self.pos, self.world.goal, np.ones_like(self.world.free, float), free=fr)
         return (p, path_length(p)) if p is not None else self.route[i]
 
@@ -260,7 +277,7 @@ class AutoPassEnv(gym.Env):
                 pts, s = resample(path, self.cfg.step)
                 for p in pts[1:]:
                     if not self.budget_spent():         # walk continues, sweeps stop at the budget
-                        _observe(self.world, p, self.srng, self.cfg, self.model, self.memory, None)
+                        self._sense(p)
                         self.scans += 1
                 self.path_len += float(s[-1])
                 self.sim_time += float(s[-1]) / self.cfg.speed
@@ -304,7 +321,7 @@ class AutoPassEnv(gym.Env):
 
     def _dwell(self):
         if not self.budget_spent():                 # e.g. a shield-blocked COMMIT after the budget: time only
-            _observe(self.world, self.pos, self.srng, self.cfg, self.model, self.memory, None)
+            self._sense(self.pos)
             self.scans += 1
         self.sim_time += 0.5
 

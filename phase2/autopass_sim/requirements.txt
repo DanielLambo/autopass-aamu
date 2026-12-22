@@ -5,3 +5,4 @@ matplotlib
 pytest
 gymnasium>=1.0
 torch
+numba                # optional: compiles the A* loop (same results, about 10x faster)

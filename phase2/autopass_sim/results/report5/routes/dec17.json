@@ -1,0 +1,99 @@
+{
+ "route": [
+  "F01",
+  "F02",
+  "F04",
+  "F05a"
+ ],
+ "alpha": 0.05,
+ "held_out": false,
+ "rows": [
+  {
+   "agent": "Walker",
+   "width_cm": 66.0,
+   "before": "PASS",
+   "after": "FLAG",
+   "tape": "FAIL",
+   "openings": {
+    "F01": "PASS",
+    "F02": "FLAG",
+    "F04": "PASS",
+    "F05a": "FLAG"
+   },
+   "check_next": [
+    "F02",
+    "F05a"
+   ]
+  },
+  {
+   "agent": "Manual wheelchair",
+   "width_cm": 76.2,
+   "before": "FLAG",
+   "after": "FLAG",
+   "tape": "FAIL",
+   "openings": {
+    "F01": "PASS",
+    "F02": "FLAG",
+    "F04": "FLAG",
+    "F05a": "FLAG"
+   },
+   "check_next": [
+    "F02",
+    "F04",
+    "F05a"
+   ]
+  },
+  {
+   "agent": "ADA default",
+   "width_cm": 81.3,
+   "before": "FLAG",
+   "after": "FLAG",
+   "tape": "FAIL",
+   "openings": {
+    "F01": "FLAG",
+    "F02": "FLAG",
+    "F04": "FLAG",
+    "F05a": "FLAG"
+   },
+   "check_next": [
+    "F01",
+    "F02",
+    "F04",
+    "F05a"
+   ]
+  },
+  {
+   "agent": "Power wheelchair",
+   "width_cm": 86.4,
+   "before": "FAIL",
+   "after": "FLAG",
+   "tape": "FAIL",
+   "openings": {
+    "F01": "FLAG",
+    "F02": "FLAG",
+    "F04": "FLAG",
+    "F05a": "FLAG"
+   },
+   "check_next": [
+    "F01",
+    "F02",
+    "F04",
+    "F05a"
+   ]
+  },
+  {
+   "agent": "Hospital bed",
+   "width_cm": 106.7,
+   "before": "FAIL",
+   "after": "FAIL",
+   "tape": "FAIL",
+   "openings": {
+    "F01": "FAIL",
+    "F02": "FLAG",
+    "F04": "FAIL",
+    "F05a": "FLAG"
+   },
+   "check_next": []
+  }
+ ]
+}

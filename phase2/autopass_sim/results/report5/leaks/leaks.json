@@ -1,0 +1,47 @@
+{
+ "A": {
+  "doors": 1503,
+  "measured_before_first": 0.03127079174983367,
+  "one_observation": {
+   "n": 1450,
+   "median_err_cm": 2.1385300692289846,
+   "p95_err_cm": 11.697647523192058,
+   "verdict_correct": 0.7972413793103448
+  },
+  "two_observations": {
+   "n": 853,
+   "median_err_cm": 0.00012174518268182055,
+   "p95_err_cm": 0.0011816703628284128,
+   "verdict_correct": 1.0
+  }
+ },
+ "B": {
+  "legacy": {
+   "success": 0.9811111111111112,
+   "timeout": 0.013333333333333334,
+   "scans_per_door": 11.924444444444445,
+   "time_s": 26.181963972111934,
+   "n": 900
+  },
+  "nominal": {
+   "success": 0.9811111111111112,
+   "timeout": 0.013333333333333334,
+   "scans_per_door": 11.924444444444445,
+   "time_s": 26.18196397211193,
+   "n": 900
+  },
+  "episodes_changed": 0
+ },
+ "C": {
+  "agent": {
+   "n": 600,
+   "any_passable": 1.0,
+   "passable_share": 0.7152361942781105
+  },
+  "independent": {
+   "n": 600,
+   "any_passable": 0.9416666666666667,
+   "passable_share": 0.7478376580172987
+  }
+ }
+}
