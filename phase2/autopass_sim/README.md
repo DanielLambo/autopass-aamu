@@ -146,3 +146,17 @@ python gui/plot_walk.py --dir results_rl/gui --seed 5081
 2. Give the RL environment the robot's footprint and turning limits; the Isaac check shows the
    point-robot commit path can clip a door frame.
 3. Run the planner on the Go2.
+
+## Report 5.1: agent-specific routes and RL under measured noise
+
+`autopass_sim/atlas.py` (route atlas, adaptive travel), `autopass_rl/robot_env.py` (no privileged inputs, Dec 17
+noise). Write-up: `results/report5/section.md`.
+
+```bash
+for e in select static travel checks; do python tools/report5/route_eval.py $e --floors 300; done   # static used --floors 200
+python tools/report5/dec17_routes.py map_v2.json
+python tools/report5/leak_audit.py
+bash tools/report5/train_all.sh                      # about 75 min on 4 cores
+python tools/report5/rl_eval.py diag; python tools/report5/rl_eval.py final
+python tools/report5/figures.py
+```

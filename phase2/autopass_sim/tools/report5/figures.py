@@ -81,7 +81,7 @@ def atlas():
         c, ls = st[names[0]]
         a.plot(*pts.T, color=c, ls=ls, lw=2, label=" and ".join(names) + f", {q[names[0]][0]:.0f} m")
     a.plot(*S, "o", color=INK, ms=6); a.plot(*T, "s", color=INK, ms=6)
-    a.annotate("start", S, xytext=(-8, 8), textcoords="offset points", fontsize=8); a.annotate("goal", T, xytext=(-9, -14), textcoords="offset points", fontsize=8)
+    a.annotate("start", S, xytext=(-8, 8), textcoords="offset points", fontsize=8); a.annotate("goal", T, xytext=(8, -8), textcoords="offset points", fontsize=8)
     for n in (p.name for p in PROFILES if q[p.name][1] is None):
         a.plot([], [], color='none', label=f'{n}: no certified route')
     a.set_aspect("equal"); a.axis("off"); a.set_title("One survey, a different safe route for each agent")

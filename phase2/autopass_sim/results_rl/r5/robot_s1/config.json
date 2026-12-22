@@ -1,0 +1,23 @@
+{
+ "total_steps": 250000,
+ "envs": 18,
+ "horizon": 128,
+ "seed": 1,
+ "shield": true,
+ "shield_mode": "mask",
+ "budget_dist": true,
+ "hide_wA": false,
+ "robot": "{\"noise\": {\"a\": 0.9327424154720753, \"p\": 1.2636073594754982, \"B\": 5.262369194286677, \"phi\": 0.07430575194072017}, \"geom\": \"belief\", \"detect\": true, \"widths\": \"independent\", \"shield_rule\": \"mixture\"}",
+ "agents": "profiles",
+ "cost_limit": 0.01,
+ "lam_lr": 0.5,
+ "lam_init": 0.0,
+ "lr": 0.0003,
+ "gamma": 0.99,
+ "gae": 0.95,
+ "epochs": 4,
+ "minibatches": 4,
+ "clip": 0.2,
+ "ent": 0.01,
+ "out": "results_rl/r5/robot_s1"
+}
