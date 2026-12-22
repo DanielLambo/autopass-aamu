@@ -120,7 +120,7 @@ I looked at the held-out stops afterwards to see why, and changed nothing:
 
 - *Panels 65.5 cm.* In two of the three stops there is no facing pair of panels ahead of the robot, so no estimator could read this width from there. That is about where the robot stood.
 - *Panels 84.5 cm.* The panels are visible in every stop. At one stop the search skipped them for a narrower pair of surfaces further away. It flagged that reading. At another it returned nothing.
-- *Cabinet gap.* Both trusted stops read wide at every height band that had enough points (106 to 114 cm). I cannot tell from the recordings whether the lidar reads these faces wide or the tape was taken at a narrower spot. During the third stop the robot turned by 177°, and that reading was flagged.
+- *Cabinet gap.* Both trusted stops read wide at every height band that had enough points (106 to 114 cm). The tape value itself is in doubt here: the operator recalls that the tape may have been off and that the robot faced the gap at an odd angle. The recordings agree about the angle. The gap sat 12 to 13° off the robot's heading at both trusted stops, and the robot turned by 55° during the second and 177° during the third, whose reading was flagged. The first stop turned by only 3° and still read 112 cm, so turning alone does not explain the wide reading. The result stays in the table as scored, and this gap should be taped again in Report 5.2.
 
 The new estimator is for corridors only. On the wall openings it returned 4 of 8 widths, so Report 4's estimator stays in use there (4.2 cm error).
 
