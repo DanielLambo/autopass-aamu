@@ -1,0 +1,1073 @@
+{
+ "robust_factors": {
+  "vif": 1.5724574857534175,
+  "noise_var": 1.6641562980530658
+ },
+ "source": "saved Report 4 per-sweep widths only",
+ "visits": [
+  {
+   "feature": "F01",
+   "visit": "static_1m",
+   "static": true,
+   "d": 1.0499407818547974,
+   "n": 110,
+   "mean": 90.98718181818181,
+   "sd": 0.9918374495207835,
+   "err": 5.262181818181816,
+   "sd_pred": 0.9919864262624305,
+   "ratio": 0.9998498197780706,
+   "se": 0.10187657303380215,
+   "G1": false
+  },
+  {
+   "feature": "F01",
+   "visit": "static_2m",
+   "static": true,
+   "d": 2.0820707323812195,
+   "n": 147,
+   "mean": 89.29952380952382,
+   "sd": 2.356191009459836,
+   "err": 3.574523809523825,
+   "sd_pred": 2.356215225133172,
+   "ratio": 0.999989722639478,
+   "se": 0.2093543528353905,
+   "G1": false
+  },
+  {
+   "feature": "F01",
+   "visit": "walk_A_G1",
+   "static": false,
+   "d": 1.991602014016018,
+   "n": 22,
+   "mean": 88.27454545454545,
+   "sd": 2.3133313996274203,
+   "err": 2.549545454545452,
+   "sd_pred": 2.227595228805562,
+   "ratio": 1.0384882180178803,
+   "se": 0.531320631562221,
+   "G1": false
+  },
+  {
+   "feature": "F01",
+   "visit": "walk_B_G1",
+   "static": false,
+   "d": 1.939870992808054,
+   "n": 36,
+   "mean": 87.89722222222223,
+   "sd": 2.1718913562819084,
+   "err": 2.1722222222222314,
+   "sd_pred": 2.1547337600079257,
+   "ratio": 1.0079627453713444,
+   "se": 0.3899572637999974,
+   "G1": false
+  },
+  {
+   "feature": "F02",
+   "visit": "walk_A_G2",
+   "static": false,
+   "d": 1.0309522568834835,
+   "n": 21,
+   "mean": 80.17666666666666,
+   "sd": 21.035574233505805,
+   "err": -18.323333333333338,
+   "sd_pred": 0.9693710827448067,
+   "ratio": 21.700228744128484,
+   "se": 4.945097884081735,
+   "G1": true
+  },
+  {
+   "feature": "F02",
+   "visit": "walk_B_G3",
+   "static": false,
+   "d": 1.468418213214677,
+   "n": 18,
+   "mean": 71.7088888888889,
+   "sd": 25.837943573445916,
+   "err": -26.791111111111107,
+   "sd_pred": 1.5156339127305982,
+   "ratio": 17.047615097827766,
+   "se": 6.560725401904295,
+   "G1": true
+  },
+  {
+   "feature": "F02",
+   "visit": "walk_C_G2",
+   "static": false,
+   "d": 1.0657271466383738,
+   "n": 27,
+   "mean": 104.38037037037036,
+   "sd": 55.367838031831155,
+   "err": 5.880370370370358,
+   "sd_pred": 1.0108703335355629,
+   "ratio": 54.77244330455296,
+   "se": 11.479047463691952,
+   "G1": true
+  },
+  {
+   "feature": "F03",
+   "visit": "walk_A_G4",
+   "static": false,
+   "d": 1.9965268929594746,
+   "n": 20,
+   "mean": 92.6885,
+   "sd": 1.9720421555225176,
+   "err": 5.188500000000005,
+   "sd_pred": 2.234558011931121,
+   "ratio": 0.882520008428094,
+   "se": 0.4750412953665553,
+   "G1": false
+  },
+  {
+   "feature": "F03",
+   "visit": "walk_B_G6",
+   "static": false,
+   "d": 2.0364266177791115,
+   "n": 30,
+   "mean": 90.06866666666666,
+   "sd": 3.1454255052687867,
+   "err": 2.568666666666658,
+   "sd_pred": 2.2911344253538566,
+   "ratio": 1.3728681610564986,
+   "se": 0.6186555944509129,
+   "G1": false
+  },
+  {
+   "feature": "F03",
+   "visit": "walk_C_G4",
+   "static": false,
+   "d": 1.9837254507619662,
+   "n": 19,
+   "mean": 89.82315789473685,
+   "sd": 3.3691575812089196,
+   "err": 2.323157894736852,
+   "sd_pred": 2.2164687954628888,
+   "ratio": 1.5200564014731832,
+   "se": 0.8326734006914379,
+   "G1": false
+  },
+  {
+   "feature": "F04",
+   "visit": "walk_A_G6",
+   "static": false,
+   "d": 0.9451432396471011,
+   "n": 10,
+   "mean": 82.066,
+   "sd": 1.741060979211624,
+   "err": -4.4339999999999975,
+   "sd_pred": 0.8685610585892172,
+   "ratio": 2.004534928194441,
+   "se": 0.5931221597450888,
+   "G1": false
+  },
+  {
+   "feature": "F04",
+   "visit": "walk_B_G10",
+   "static": false,
+   "d": 1.2489507926033758,
+   "n": 23,
+   "mean": 79.63130434782609,
+   "sd": 1.1553563179140343,
+   "err": -6.868695652173912,
+   "sd_pred": 1.2352564014686376,
+   "ratio": 0.935317005069063,
+   "se": 0.25952678900715925,
+   "G1": false
+  },
+  {
+   "feature": "F04",
+   "visit": "walk_C_G6",
+   "static": false,
+   "d": 1.3323200046790193,
+   "n": 14,
+   "mean": 79.10428571428572,
+   "sd": 0.7125006265661405,
+   "err": -7.395714285714277,
+   "sd_pred": 1.3403493425658983,
+   "ratio": 0.5315783012226981,
+   "se": 0.205140495725362,
+   "G1": false
+  },
+  {
+   "feature": "F05a",
+   "visit": "walk_C_G7",
+   "static": false,
+   "d": 0.6375290448997131,
+   "n": 4,
+   "mean": 88.87,
+   "sd": 13.069506494125932,
+   "err": 23.370000000000005,
+   "sd_pred": 0.5281125114280101,
+   "ratio": 24.74757975111428,
+   "se": 7.039784439849468,
+   "G1": true
+  },
+  {
+   "feature": "F05b",
+   "visit": "walk_F05b_G2",
+   "static": false,
+   "d": 1.285957565793548,
+   "n": 19,
+   "mean": 79.65578947368422,
+   "sd": 0.7324488286219774,
+   "err": 1.155789473684223,
+   "sd_pred": 1.2816850240960405,
+   "ratio": 0.5714733455191662,
+   "se": 0.18102170713614452,
+   "G1": false
+  },
+  {
+   "feature": "F05b",
+   "visit": "walk_F05b_G3",
+   "static": false,
+   "d": 1.756928846316966,
+   "n": 24,
+   "mean": 173.8375,
+   "sd": 0.9350110438780478,
+   "err": 95.3375,
+   "sd_pred": 1.901231061803835,
+   "ratio": 0.4917924300010833,
+   "se": 0.2056086055209856,
+   "G1": false
+  },
+  {
+   "feature": "F05c",
+   "visit": "walk_F05c_G2",
+   "static": false,
+   "d": 1.5573067406784833,
+   "n": 15,
+   "mean": 88.08,
+   "sd": 23.506200093956974,
+   "err": 3.5799999999999983,
+   "sd_pred": 1.6324772396159455,
+   "ratio": 14.399098207021257,
+   "se": 6.538331968558803,
+   "G1": true
+  },
+  {
+   "feature": "F05c",
+   "visit": "walk_F05c_G3",
+   "static": false,
+   "d": 1.0173345031295584,
+   "n": 21,
+   "mean": 91.71428571428571,
+   "sd": 1.2244246462260207,
+   "err": 7.214285714285708,
+   "sd_pred": 0.9532196928288196,
+   "ratio": 1.2845146354376717,
+   "se": 0.2878409526670053,
+   "G1": false
+  },
+  {
+   "feature": "F05c",
+   "visit": "walk_F05c_G4",
+   "static": false,
+   "d": 0.6423179019001349,
+   "n": 14,
+   "mean": 165.4692857142857,
+   "sd": 18.245825007923873,
+   "err": 80.96928571428569,
+   "sd_pred": 0.5331301510934161,
+   "ratio": 34.22396007898417,
+   "se": 5.253269186699103,
+   "G1": true
+  },
+  {
+   "feature": "F05c",
+   "visit": "walk_F05c_G6",
+   "static": false,
+   "d": 1.349894606901291,
+   "n": 72,
+   "mean": 167.2184722222222,
+   "sd": 3.599600783702886,
+   "err": 82.7184722222222,
+   "sd_pred": 1.3627292918473242,
+   "ratio": 2.6414643064017835,
+   "se": 0.4570021648825156,
+   "G1": false
+  }
+ ],
+ "gates": {
+  "F01": {
+   "visits": 2,
+   "detected": 2,
+   "steady": 2,
+   "steady_range_cm": 0.37732323232322074,
+   "G1_any_unsteady": false,
+   "G2_disagree": false,
+   "G3_missed": false,
+   "trusted": true
+  },
+  "F03": {
+   "visits": 3,
+   "detected": 3,
+   "steady": 3,
+   "steady_range_cm": 2.865342105263153,
+   "G1_any_unsteady": false,
+   "G2_disagree": false,
+   "G3_missed": false,
+   "trusted": true
+  },
+  "F04": {
+   "visits": 3,
+   "detected": 3,
+   "steady": 3,
+   "steady_range_cm": 2.9617142857142795,
+   "G1_any_unsteady": false,
+   "G2_disagree": false,
+   "G3_missed": false,
+   "trusted": true
+  },
+  "F02": {
+   "visits": 3,
+   "detected": 3,
+   "steady": 0,
+   "steady_range_cm": 0.0,
+   "G1_any_unsteady": true,
+   "G2_disagree": false,
+   "G3_missed": false,
+   "trusted": false
+  },
+  "F05a": {
+   "visits": 3,
+   "detected": 1,
+   "steady": 0,
+   "steady_range_cm": 0.0,
+   "G1_any_unsteady": true,
+   "G2_disagree": false,
+   "G3_missed": true,
+   "trusted": false
+  },
+  "F05b": {
+   "visits": 4,
+   "detected": 2,
+   "steady": 2,
+   "steady_range_cm": 94.18171052631578,
+   "G1_any_unsteady": false,
+   "G2_disagree": true,
+   "G3_missed": false,
+   "trusted": false
+  },
+  "F05c": {
+   "visits": 5,
+   "detected": 4,
+   "steady": 2,
+   "steady_range_cm": 75.5041865079365,
+   "G1_any_unsteady": true,
+   "G2_disagree": true,
+   "G3_missed": false,
+   "trusted": false
+  }
+ },
+ "components": {
+  "n_visits": 10,
+  "n_openings": 3,
+  "sweep_sd_pooled_cm": 2.081261503432297,
+  "se_of_visit_mean_median_cm": 0.4324992795832764,
+  "between_visit_sd_cm": 1.4488628824387713,
+  "between_visit_ci95": [
+   0.8699683559767092,
+   2.672119543490271
+  ],
+  "between_opening_sd_cm": 5.4574434760999875,
+  "between_opening_ci95": [
+   2.5392385356838023,
+   22.76438763100873
+  ],
+  "mean_bias_cm": 0.19216783708955007,
+  "mean_bias_se_cm": 3.1883726737434963,
+  "share_opening": 0.9287102293385527,
+  "share_visit": 0.06545703206475939,
+  "share_noise": 0.005832738596687859
+ },
+ "error_mass": {
+  "total_sq": 24359.72208495402,
+  "untrusted_share": 0.9929526987268062,
+  "n_untrusted": 10,
+  "n": 18,
+  "mae_all": 21.046702784186223,
+  "mae_trusted": 4.187562772007423
+ },
+ "B_lofo": {
+  "F01": 7.395714285714277,
+  "F03": 7.395714285714277,
+  "F04": 5.262181818181816
+ },
+ "B_deploy": 7.395714285714277,
+ "B_report4": 5.262369194286677,
+ "coverage": {
+  "68": {
+   "report4_all": [
+    8,
+    18
+   ],
+   "report4_all_ci": [
+    0.21530150738729983,
+    0.6924283410012438
+   ],
+   "report4_gap": [
+    6,
+    8
+   ],
+   "lofo_gap": [
+    6,
+    8
+   ],
+   "lofo_gap_ci": [
+    0.3491442055871758,
+    0.9681459737500557
+   ],
+   "mean_half_width_cm": 7.083819314183196,
+   "openings_all_covered": [
+    2,
+    3
+   ]
+  },
+  "95": {
+   "report4_all": [
+    8,
+    18
+   ],
+   "report4_all_ci": [
+    0.21530150738729983,
+    0.6924283410012438
+   ],
+   "report4_gap": [
+    6,
+    8
+   ],
+   "lofo_gap": [
+    6,
+    8
+   ],
+   "lofo_gap_ci": [
+    0.3491442055871758,
+    0.9681459737500557
+   ],
+   "mean_half_width_cm": 7.552471829825044,
+   "openings_all_covered": [
+    2,
+    3
+   ]
+  }
+ },
+ "calibration_size": {
+  "level_from_3_openings": 0.75,
+  "openings_for_90": 9,
+  "openings_for_95": 19
+ },
+ "queries_report4": {
+  "counts": {
+   "wrong_PASS": 8,
+   "wrong_FAIL": 1,
+   "FLAG": 5,
+   "correct_PASS": 16,
+   "correct_FAIL": 5
+  },
+  "grid": {
+   "F01": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F03": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F04": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FAIL",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "PASS"
+   },
+   "F02": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "PASS",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F05a": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F05b": {
+    "hospital_bed": "PASS",
+    "power_wheelchair": "PASS",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F05c": {
+    "hospital_bed": "PASS",
+    "power_wheelchair": "PASS",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   }
+  },
+  "route": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "per": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ],
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FAIL",
+    "per": [
+     "FLAG",
+     "PASS",
+     "FAIL",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "FLAG",
+    "per": [
+     "PASS",
+     "PASS",
+     "FLAG",
+     "PASS"
+    ],
+    "truth": "FAIL"
+   },
+   "manual_wheelchair": {
+    "verdict": "FLAG",
+    "per": [
+     "PASS",
+     "PASS",
+     "FLAG",
+     "PASS"
+    ],
+    "truth": "FAIL"
+   },
+   "walker": {
+    "verdict": "PASS",
+    "per": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "truth": "FAIL"
+   }
+  }
+ },
+ "queries_report5": {
+  "counts": {
+   "wrong_PASS": 0,
+   "wrong_FAIL": 0,
+   "FLAG": 26,
+   "correct_PASS": 6,
+   "correct_FAIL": 3
+  },
+  "grid": {
+   "F01": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F03": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "PASS",
+    "manual_wheelchair": "PASS",
+    "walker": "PASS"
+   },
+   "F04": {
+    "hospital_bed": "FAIL",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "PASS"
+   },
+   "F02": {
+    "hospital_bed": "FLAG",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "FLAG"
+   },
+   "F05a": {
+    "hospital_bed": "FLAG",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "FLAG"
+   },
+   "F05b": {
+    "hospital_bed": "FLAG",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "FLAG"
+   },
+   "F05c": {
+    "hospital_bed": "FLAG",
+    "power_wheelchair": "FLAG",
+    "ada_default": "FLAG",
+    "manual_wheelchair": "FLAG",
+    "walker": "FLAG"
+   }
+  },
+  "route": {
+   "hospital_bed": {
+    "verdict": "FAIL",
+    "per": [
+     "FAIL",
+     "FLAG",
+     "FAIL",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   },
+   "power_wheelchair": {
+    "verdict": "FLAG",
+    "per": [
+     "FLAG",
+     "FLAG",
+     "FLAG",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   },
+   "ada_default": {
+    "verdict": "FLAG",
+    "per": [
+     "FLAG",
+     "FLAG",
+     "FLAG",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   },
+   "manual_wheelchair": {
+    "verdict": "FLAG",
+    "per": [
+     "PASS",
+     "FLAG",
+     "FLAG",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   },
+   "walker": {
+    "verdict": "FLAG",
+    "per": [
+     "PASS",
+     "FLAG",
+     "PASS",
+     "FLAG"
+    ],
+    "truth": "FAIL"
+   }
+  }
+ },
+ "replay": {
+  "n": 40,
+  "decided": 25,
+  "right": 23,
+  "wrong": [
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "power_wheelchair",
+    "out": "FAIL",
+    "at": 15,
+    "right": false,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "power_wheelchair",
+    "out": "FAIL",
+    "at": 10,
+    "right": false,
+    "irreducible": false
+   }
+  ],
+  "median_sweeps": 2.0,
+  "max_sweeps": 15,
+  "flagged": 15,
+  "flagged_irreducible": 13,
+  "rows": [
+   {
+    "feature": "F01",
+    "visit": "walk_A_G1",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 2,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_A_G1",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_A_G1",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_A_G1",
+    "profile": "manual_wheelchair",
+    "out": "PASS",
+    "at": 4,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_A_G1",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_B_G1",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 2,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_B_G1",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_B_G1",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_B_G1",
+    "profile": "manual_wheelchair",
+    "out": "PASS",
+    "at": 4,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F01",
+    "visit": "walk_B_G1",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_A_G4",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 5,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_A_G4",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_A_G4",
+    "profile": "ada_default",
+    "out": "PASS",
+    "at": 4,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_A_G4",
+    "profile": "manual_wheelchair",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_A_G4",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_B_G6",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 2,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_B_G6",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_B_G6",
+    "profile": "ada_default",
+    "out": "PASS",
+    "at": 8,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_B_G6",
+    "profile": "manual_wheelchair",
+    "out": "PASS",
+    "at": 3,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_B_G6",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_C_G4",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 2,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_C_G4",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_C_G4",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_C_G4",
+    "profile": "manual_wheelchair",
+    "out": "PASS",
+    "at": 3,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F03",
+    "visit": "walk_C_G4",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 2,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_A_G6",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_A_G6",
+    "profile": "power_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_A_G6",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_A_G6",
+    "profile": "manual_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_A_G6",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "power_wheelchair",
+    "out": "FAIL",
+    "at": 15,
+    "right": false,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "manual_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_B_G10",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "hospital_bed",
+    "out": "FAIL",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "power_wheelchair",
+    "out": "FAIL",
+    "at": 10,
+    "right": false,
+    "irreducible": false
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "ada_default",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "manual_wheelchair",
+    "out": "FLAG",
+    "at": null,
+    "right": null,
+    "irreducible": true
+   },
+   {
+    "feature": "F04",
+    "visit": "walk_C_G6",
+    "profile": "walker",
+    "out": "PASS",
+    "at": 1,
+    "right": true,
+    "irreducible": false
+   }
+  ]
+ }
+}

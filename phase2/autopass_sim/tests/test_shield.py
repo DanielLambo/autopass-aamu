@@ -86,7 +86,7 @@ def test_variance_inflation_matches_effective_sample_size():
 def test_bad_mode_rejected():
     with pytest.raises(ValueError):
         z_threshold(1.0, "handwave")
-    assert set(MODES) == {"fixed", "bonferroni", "mixture"}
+    assert set(MODES) == {"fixed", "bonferroni", "mixture", "exact"}
 
 
 def test_stress_worlds_are_all_but_one_too_narrow():

@@ -1,0 +1,61 @@
+{
+ "h_obst": [
+  0.08,
+  1.5
+ ],
+ "u": [
+  0.2,
+  4.5
+ ],
+ "v_abs": 2.2,
+ "yaw_deg": [
+  -25,
+  25,
+  1.0
+ ],
+ "bin_m": 0.02,
+ "smooth_bins": 3,
+ "face_half_m": 0.05,
+ "u_bin_m": 0.1,
+ "min_support_bins": 4,
+ "min_face_pts": 25,
+ "min_peak_frac": 0.04,
+ "gap_m": [
+  0.4,
+  2.0
+ ],
+ "ray_margin_m": 0.05,
+ "min_overlap_m": 0.3,
+ "end_skip_m": 0.08,
+ "max_inside_frac": 0.03,
+ "inside_margin_m": 0.08,
+ "face_max_skew_deg": 8.0,
+ "boot": 40,
+ "seed": 0,
+ "split_tol_cm": 5.0,
+ "boot_tol_cm": 2.5,
+ "low_top_m": 0.6,
+ "bands_m": [
+  [
+   0.08,
+   0.3
+  ],
+  [
+   0.3,
+   0.6
+  ],
+  [
+   0.6,
+   1.2
+  ]
+ ],
+ "floor": {
+  "u": [
+   0.3,
+   2.5
+  ],
+  "v_abs": 1.0,
+  "below": -0.03,
+  "min_pts": 30
+ }
+}

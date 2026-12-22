@@ -1,0 +1,91 @@
+{
+ "alpha_map": 0.05,
+ "alpha_per_opening": 0.0071428571428571435,
+ "note": "lower_bound_cm is null where the entry is measured but not trusted; treat as unknown, never as passable. B here is the largest error over ALL three gap openings, so it has seen these openings: use for planning, not as a held-out result.",
+ "entries": [
+  {
+   "id": "F01",
+   "type": "gap",
+   "width_cm": 88.04805121382518,
+   "se_robust_cm": 0.4624745029541354,
+   "z": 3.540444435364218,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": true,
+   "lower_bound_cm": 79.0149716476291,
+   "upper_bound_cm": 97.08113078002125,
+   "tape_cm": 85.725
+  },
+  {
+   "id": "F03",
+   "type": "gap",
+   "width_cm": 90.80472839250982,
+   "se_robust_cm": 0.43862969116287215,
+   "z": 3.551131731889614,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": true,
+   "lower_bound_cm": 81.85138229195812,
+   "upper_bound_cm": 99.75807449306151,
+   "tape_cm": 87.5
+  },
+  {
+   "id": "F04",
+   "type": "gap",
+   "width_cm": 80.42278778158288,
+   "se_robust_cm": 0.26906254424276504,
+   "z": 3.6624698304720193,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": true,
+   "lower_bound_cm": 72.04164004506944,
+   "upper_bound_cm": 88.80393551809632,
+   "tape_cm": 86.5
+  },
+  {
+   "id": "F02",
+   "type": "corridor",
+   "width_cm": 96.68279319450845,
+   "se_robust_cm": 0.1561753603852547,
+   "z": 3.7982054475533022,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": false,
+   "lower_bound_cm": null,
+   "upper_bound_cm": null,
+   "tape_cm": 98.5
+  },
+  {
+   "id": "F05a",
+   "type": "corridor",
+   "width_cm": 91.13360658841555,
+   "se_robust_cm": 0.4168534082778992,
+   "z": 3.5617523935570885,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": false,
+   "lower_bound_cm": null,
+   "upper_bound_cm": null,
+   "tape_cm": 65.5
+  },
+  {
+   "id": "F05b",
+   "type": "corridor",
+   "width_cm": 113.8726178826631,
+   "se_robust_cm": 0.3775151682399505,
+   "z": 3.583252233507203,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": false,
+   "lower_bound_cm": null,
+   "upper_bound_cm": null,
+   "tape_cm": 78.5
+  },
+  {
+   "id": "F05c",
+   "type": "corridor",
+   "width_cm": 152.1356140740984,
+   "se_robust_cm": 0.13675533666646386,
+   "z": 3.8317774380035257,
+   "bias_bound_cm": 7.395714285714277,
+   "trusted": false,
+   "lower_bound_cm": null,
+   "upper_bound_cm": null,
+   "tape_cm": 84.5
+  }
+ ]
+}

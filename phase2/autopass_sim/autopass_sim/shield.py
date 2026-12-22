@@ -27,6 +27,10 @@ Modes
   fixed        z = const (Report 2/3 behaviour; the default, so nothing changes unless asked)
   bonferroni   z = Phi^-1(1 - alpha/K), valid for at most K pre-declared looks
   mixture      z_t = u(V_t)/sqrt(V_t), anytime-valid for any number of looks
+  exact        one-sided (half-normal) mixture. With one_sided=True, "mixture" is the two-sided
+               boundary at 2*alpha, whose one-sided error is only guaranteed to be at most alpha
+               plus half the chance of crossing both sides. "exact" removes that gap, and its
+               multiplier differs by under 0.001 (Report 5.1)
 
 The mixture boundary is the sub-Gaussian conjugate (normal) mixture of Robbins (1970),
 as given by Howard, Ramdas, McAuliffe & Sekhon (2021), Ann. Statist. 49(2), Eq. 14
@@ -56,7 +60,7 @@ import math
 __all__ = ["z_threshold", "rho_from_tuning", "alpha_from_z", "variance_inflation",
            "route_alpha", "route_error_bound", "MODES"]
 
-MODES = ("fixed", "bonferroni", "mixture")
+MODES = ("fixed", "bonferroni", "mixture", "exact")
 
 
 def alpha_from_z(z: float) -> float:
@@ -116,6 +120,23 @@ def _u_mixture(v: float, rho: float, alpha: float) -> float:
     return math.sqrt((v + rho) * math.log((v + rho) / (rho * alpha * alpha)))
 
 
+def _x_exact(v: float, rho: float, alpha: float) -> float:
+    """x = s/sqrt(v+rho) solving 2*sqrt(rho/(v+rho))*exp(x^2/2)*Phi(x) = 1/alpha.
+
+    Mixing exp(lam*S - lam^2*V/2) over lam ~ |N(0, 1/rho)| gives the left side, a
+    supermartingale for every mean <= 0 because lam >= 0; Ville's inequality finishes it.
+    """
+    c = math.log(1.0 / (2.0 * alpha)) + 0.5 * math.log((v + rho) / rho)
+    lo, hi = 0.0, math.sqrt(2.0 * (c + 1.0)) + 1.0
+    for _ in range(100):
+        x = 0.5 * (lo + hi)
+        if 0.5 * x * x + math.log(0.5 * math.erfc(-x / math.sqrt(2.0))) < c:
+            lo = x
+        else:
+            hi = x
+    return hi
+
+
 def z_threshold(V: float, mode: str = "fixed", z: float = 2.0, alpha: float | None = None,
                 K: int = 20, n_tune: float = 5.0, sigma_ref: float = 2.0,
                 one_sided: bool = True) -> float:
@@ -138,6 +159,9 @@ def z_threshold(V: float, mode: str = "fixed", z: float = 2.0, alpha: float | No
     # mixture
     if not V > 0:
         return float("inf")           # no evidence yet: nothing can pass
+    if mode == "exact":
+        rho = rho_from_tuning(n_tune, sigma_ref, 2.0 * a)
+        return _x_exact(V, rho, a) * math.sqrt((V + rho) / V)
     a_eff = 2.0 * a if one_sided else a
     rho = rho_from_tuning(n_tune, sigma_ref, a_eff)
     return _u_mixture(V, rho, a_eff) / math.sqrt(V)
