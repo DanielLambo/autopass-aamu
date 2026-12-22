@@ -9,7 +9,7 @@ except NameError:
     apply_figure_style = lambda **k: plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 300, 'legend.frameon': False})
     panel_letter = lambda ax, s, **k: ax.text(-.16, 1.03, s, transform=ax.transAxes, weight='bold', fontsize=10); check_figure = lambda *a, **k: None
 apply_figure_style(sizes=(9, 8, 7))
-E, S, T = (json.load(open(OUT / f)) for f in ('error_sources.json', 'sequential.json', 'synthetic_test.json'))
+E, S, T = (json.load(open(OUT / f)) for f in ('error_sources.json', 'sequential.json', 'synthetic_test2.json'))
 BLUE, RED, GREY = '#1F5FA8', '#C0452B', '#6B6B6B'
 NAME = dict(F01='Lab door', F03='Block-wall opening', F04='Cage gate', F02='Cabinet gap', F05a='Panels 65.5 cm', F05b='Panels 78.5 cm', F05c='Panels 84.5 cm')
 
@@ -56,7 +56,7 @@ fig, ax = plt.subplots(figsize=(5.2, 2.6)); y = 0; tk = []
 for kind, nm in (('walls', 'Full-height'), ('cabinets', 'Cabinet gap'), ('panels', 'Low panels')):
     for v, col, m, vn in (('v2', BLUE, 'o', 'Report 5.1'), ('v1', RED, '^', 'Report 4')):
         g = [r for r in T['rows'] if r['kind'] == kind]; e = np.array([r[v] - r['true'] for r in g if r[v] is not None])
-        ax.scatter(e, y + rng.uniform(-.25, .25, len(e)), s=9, marker=m, color=col, alpha=.55, lw=0); ax.text(190, y, f'{len(g) - len(e)}/{len(g)}', va='center', fontsize=7); tk.append((y, f'{nm}, {vn}')); y += 1
+        ax.scatter(e, y + rng.uniform(-.25, .25, len(e)), s=9, marker=m, color=col, alpha=.55, lw=0); ax.text(236, y, f'{len(g) - len(e)}/{len(g)}', va='center', fontsize=7); tk.append((y, f'{nm}, {vn}')); y += 1
     y += .5
-ax.set_yticks([t[0] for t in tk], [t[1] for t in tk]); ax.axvline(0, color=GREY, lw=.7, zorder=0); ax.set_xlim(-100, 185); ax.set_ylim(-.6, y - .3); ax.set_xlabel('Width error (cm), synthetic corridors'); ax.text(190, y - .35, 'missed', fontsize=7)
+ax.set_yticks([t[0] for t in tk], [t[1] for t in tk]); ax.axvline(0, color=GREY, lw=.7, zorder=0); ax.set_xlim(-60, 230); ax.set_ylim(-.6, y - .3); ax.set_xlabel('Width error (cm), synthetic corridors'); ax.text(236, y - .35, 'missed', fontsize=7)
 fig.savefig(OUT / 'fig_synthetic.png', dpi=300); check_figure(fig, str(OUT / 'fig_synthetic.png'), final_width_in=5.9, min_pt=7); plt.close(fig)

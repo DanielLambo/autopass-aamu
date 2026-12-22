@@ -2,7 +2,7 @@
 
 Report 4 had two problems on its corridors and one on its error bars. The corridor estimator read low panels as much as 95 cm too wide, the error bars held the tape width 44% of the time, and 8 of 35 queries came back as a wrong PASS. This section finds out where those errors came from, gives each kind its own treatment, and rebuilds the corridor estimator.
 
-**What the data are.** Unless I say otherwise, the numbers here come from the per-sweep widths saved in Report 4, not from the raw recordings. The new corridor estimator has only been tested on synthetic corridors so far.
+**What the data are.** The noise, bias and guarantee numbers come from the per-sweep widths saved in Report 4. The new corridor estimator was run on the raw Dec 17 recordings. I developed it on the 78.5 cm panels only, committed the settings, and then scored the other three corridor features once.
 
 ## Three kinds of error
 
@@ -40,7 +40,7 @@ The checks flag all four corridor-type features and none of the three wall openi
 | Correct FAIL | 5 | 3 |
 | FLAG | 5 | 26 |
 
-The walker route that Report 4 wrongly passed now returns FLAG. The price is 26 FLAGs out of 35, 20 of them on the four corridor features. That is what the new corridor estimator is meant to win back. The wrong FAIL disappears by a hair: the cage gate is 0.1 cm wider than the power wheelchair needs, and in the sweep-by-sweep replay two single visits to it still give that wrong FAIL.
+The walker route that Report 4 wrongly passed now returns FLAG. The price is 26 FLAGs out of 35, 20 of them on the four corridor features. The new corridor estimator below is a first step towards winning those back, but it is not accurate enough yet to change this table. The wrong FAIL disappears by a hair: the cage gate is 0.1 cm wider than the power wheelchair needs, and in the sweep-by-sweep replay two single visits to it still give that wrong FAIL.
 
 **This is a development result.** I wrote the checks after seeing Report 4's failures, so they still have to prove themselves on new openings in Report 5.2.
 
@@ -96,28 +96,58 @@ Report 4's estimator fitted walls one half-second sweep at a time. The saved top
 - **takes the narrowest pair of faces** with empty space between them that the robot is facing, not the best-supported pair,
 - **checks itself** by splitting the stop in half and measuring twice.
 
-I fixed its settings on 60 synthetic corridors, committed them, then ran it once on 300 new ones.
+### On the real recordings
+
+The recordings confirm why Report 4 failed. Once a stop is added up, the panels stand out clearly at about 30 cm tall, with the room walls behind them (left plot).
+
+![Real corridor recordings](fig_real_corridors.png)
+
+*Left: one development stop from above, with the two faces the estimator picked in red. Right: width error at every corridor stop. The grey band is the ±5 cm target.*
+
+| Mean absolute error (widths returned / stops) | Report 4 | Report 5.1, all | Report 5.1, trusted only |
+|---|---|---|---|
+| Development: panels 78.5 cm | 48.2 cm (2/4) | **1.5 cm (4/4)** | 1.5 cm (4/4) |
+| Held out: cabinet gap 98.5 cm | 17.0 cm (3/3) | 15.1 cm (3/3) | 10.4 cm (2/3) |
+| Held out: panels 65.5 cm | 23.4 cm (1/3) | 25.5 cm (1/3) | none (0/3) |
+| Held out: panels 84.5 cm | 43.6 cm (4/5) | 12.3 cm (4/5) | 6.4 cm (1/5) |
+| **All held out** | **31.1 cm (8/11)** | **15.0 cm (8/11)** | **9.1 cm (3/11)** |
+
+**What improved.** Held-out error halved, and the worst held-out reading went from 82.7 cm off to 29.2 cm off. The two readings of the wall behind the panels are gone. Of the four held-out readings that were still more than 10 cm off, the estimator flagged three itself.
+
+**What did not.** The 5 cm target is met on the development panels only. The three held-out readings the estimator trusted are all too wide, by 6.4, 7.0 and 13.9 cm, and too wide is the unsafe direction. The self-check catches an unstable answer, but it cannot catch a steady bias. So corridor entries stay "not trusted" in the map, and the query table above does not change.
+
+I looked at the held-out stops afterwards to see why, and changed nothing:
+
+- *Panels 65.5 cm.* In two of the three stops there is no facing pair of panels ahead of the robot, so no estimator could read this width from there. That is about where the robot stood.
+- *Panels 84.5 cm.* The panels are visible in every stop. At one stop the search skipped them for a narrower pair of surfaces further away. It flagged that reading. At another it returned nothing.
+- *Cabinet gap.* Both trusted stops read wide at every height band that had enough points (106 to 114 cm). I cannot tell from the recordings whether the lidar reads these faces wide or the tape was taken at a narrower spot. During the third stop the robot turned by 177°, and that reading was flagged.
+
+The new estimator is for corridors only. On the wall openings it returned 4 of 8 widths, so Report 4's estimator stays in use there (4.2 cm error).
+
+### On synthetic corridors
+
+The final settings were also run once on 300 new made-up corridors.
 
 | 300 held-out synthetic corridors | Report 4 estimator | Report 5.1 estimator |
 |---|---|---|
-| Returned a width | 262 | 296 |
-| Off by more than 10 cm | 30 | 2 |
-| Off by more than 10 cm and not flagged | no self-check | 0 of 293 |
-| Low panels: missed / off by more than 10 cm | 28 / 19 of 100 | 3 / 1 of 100 |
+| Returned a width | 258 | 300 |
+| Off by more than 10 cm | 29 | 0 |
+| Low panels: missed / off by more than 10 cm | 31 / 20 of 100 | 0 / 0 of 100 |
 
 ![Synthetic corridor test](fig_synthetic.png)
 
-**These are made-up corridors** with flat faces and clean 2 cm noise. The typical error there (under 0.1 cm) says nothing about accuracy on the robot. What the test shows is that the logic no longer jumps to the wall behind. The real test is ready to run: develop on the 78.5 cm panels only, freeze, then score the cabinet gap and the other two panel settings once.
+These have flat faces, clean 2 cm noise and a robot that always faces the opening. The gap between this perfect score and the real result shows how little a synthetic test says about accuracy. It only shows the logic is sound. An earlier version of the settings was scored on a different 300 (2 readings off by more than 10 cm, both flagged). The real development stops then showed one more flaw, a slice across a slanted panel being read as a face, and fixing it gave the final version.
 
 ## Limits
 
 - Three trusted openings and one static recording carry the whole noise and bias model.
 - The self-checks were designed on the same data they are reported on.
-- The new estimator has not yet been run on real recordings.
+- The corridor result rests on 11 held-out stops at three features, and only three of those readings were trusted.
+- The bias bound from the wall openings (7.4 cm) does not cover the cabinet gap, which reads 10.4 cm wide on average. Corridors need their own bound.
 - The bias bound assumes new openings resemble the calibrated ones. The cage gate already shows that netting and posts behave differently from walls.
 
 ## For Report 5.2
 
-Freeze this configuration (`config_clearance.json`), tape at least 9 wall openings and as many corridors as the building allows, visit each at least twice, and score everything once.
+Freeze this configuration (`config_clearance.json`), tape at least 9 wall openings and as many corridors as the building allows, visit each at least twice, and score everything once. The corridor recordings add three rules for the robot: stop 1 to 2 m before the opening, face it, and do not turn during the stop. For each corridor, mark on the wall exactly where the tape was held.
 
 *Code: branch `report5-uncertainty`, `phase2/autopass_sim/tools/report5/`. All numbers with their n, interval and source are in `results.json`. `map_v2.json` stores one lower bound per opening with α split over all seven; the bias bound in it has seen these openings, so use it for planning, not as a test result.*

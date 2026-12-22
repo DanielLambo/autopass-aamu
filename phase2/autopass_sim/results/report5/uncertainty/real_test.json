@@ -1,0 +1,776 @@
+{
+ "set": "test",
+ "cfg": {
+  "h_obst": [
+   0.08,
+   1.5
+  ],
+  "u": [
+   0.2,
+   4.5
+  ],
+  "v_abs": 2.2,
+  "yaw_deg": [
+   -25,
+   25,
+   1.0
+  ],
+  "bin_m": 0.02,
+  "smooth_bins": 3,
+  "face_half_m": 0.05,
+  "u_bin_m": 0.1,
+  "min_support_bins": 4,
+  "min_face_pts": 25,
+  "min_peak_frac": 0.04,
+  "gap_m": [
+   0.4,
+   2.0
+  ],
+  "ray_margin_m": 0.05,
+  "min_overlap_m": 0.3,
+  "end_skip_m": 0.08,
+  "max_inside_frac": 0.03,
+  "inside_margin_m": 0.08,
+  "face_max_skew_deg": 8.0,
+  "along_half_m": [
+   0.15,
+   0.12,
+   0.1,
+   0.08,
+   0.06
+  ],
+  "boot": 40,
+  "seed": 0,
+  "split_tol_cm": 5.0,
+  "boot_tol_cm": 2.5,
+  "low_top_m": 0.6,
+  "bands_m": [
+   [
+    0.08,
+    0.3
+   ],
+   [
+    0.3,
+    0.6
+   ],
+   [
+    0.6,
+    1.2
+   ]
+  ],
+  "floor": {
+   "u": [
+    0.3,
+    2.5
+   ],
+   "v_abs": 1.0,
+   "below": -0.03,
+   "min_pts": 30
+  }
+ },
+ "rows": [
+  {
+   "feature": "F01",
+   "walk": "walk_A",
+   "group": 1,
+   "tape": 85.725,
+   "report4": 88.2744511921569,
+   "v1_rerun": 88.27347657739836,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 30249
+   }
+  },
+  {
+   "feature": "F01",
+   "walk": "walk_B",
+   "group": 1,
+   "tape": 85.725,
+   "report4": 87.89728574593703,
+   "v1_rerun": 88.15039617318723,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 51797
+   }
+  },
+  {
+   "feature": "F02",
+   "walk": "walk_A",
+   "group": 2,
+   "tape": 98.5,
+   "report4": 80.17638251811837,
+   "v1_rerun": 81.93995057652484,
+   "v2": {
+    "width_cm": 112.37462803463075,
+    "se_cm": 0.7875626044362596,
+    "halves_cm": [
+     112.79296534321566,
+     112.43022857987712
+    ],
+    "trusted": true,
+    "reasons": [
+     "ok"
+    ],
+    "axis_deg": 13.0,
+    "overlap_m": [
+     0.9609123877149647,
+     1.8915557751395375
+    ],
+    "range_m": 0.9609123877149647,
+    "sides": {
+     "left": {
+      "points": 3380,
+      "top_m": 0.5054439858889582,
+      "bottom_m": 0.08907214840173712,
+      "low": true
+     },
+     "right": {
+      "points": 4445,
+      "top_m": 0.6577345192360879,
+      "bottom_m": 0.09113291804552069,
+      "low": false
+     }
+    },
+    "low_obstacle": true,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 113.68483076029099,
+     "0.30-0.60": 110.90759550398197,
+     "0.60-1.20": 109.20641015825925
+    },
+    "floor_z": -0.08199745190143576,
+    "n_sweeps": 21,
+    "n_pts": 24373
+   }
+  },
+  {
+   "feature": "F02",
+   "walk": "walk_B",
+   "group": 3,
+   "tape": 98.5,
+   "report4": 71.70822752494901,
+   "v1_rerun": 79.17158128273145,
+   "v2": {
+    "width_cm": 105.45076755727081,
+    "se_cm": 2.3647748602995575,
+    "halves_cm": [
+     106.01710723195382,
+     105.37662399196842
+    ],
+    "trusted": true,
+    "reasons": [
+     "ok"
+    ],
+    "axis_deg": -12.000000000000002,
+    "overlap_m": [
+     0.6877864329661049,
+     1.779473860506926
+    ],
+    "range_m": 0.6877864329661049,
+    "sides": {
+     "left": {
+      "points": 3149,
+      "top_m": 0.5657756212973593,
+      "bottom_m": 0.09111134294748298,
+      "low": true
+     },
+     "right": {
+      "points": 2461,
+      "top_m": 0.7631872145295141,
+      "bottom_m": 0.09178486720323555,
+      "low": false
+     }
+    },
+    "low_obstacle": true,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 107.00355829976709,
+     "0.30-0.60": 105.68650270750715,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.3401011775135993,
+    "n_sweeps": 23,
+    "n_pts": 29451
+   }
+  },
+  {
+   "feature": "F02",
+   "walk": "walk_C",
+   "group": 2,
+   "tape": 98.5,
+   "report4": 104.3801919856787,
+   "v1_rerun": 109.43871371325118,
+   "v2": {
+    "width_cm": 73.90837873399853,
+    "se_cm": 7.004589976622447,
+    "halves_cm": [
+     78.3039094920658,
+     56.99881838011602
+    ],
+    "trusted": false,
+    "reasons": [
+     "unstable_fit",
+     "halves_disagree"
+    ],
+    "axis_deg": 22.0,
+    "overlap_m": [
+     2.499005703544095,
+     3.2964842141042756
+    ],
+    "range_m": 2.499005703544095,
+    "sides": {
+     "left": {
+      "points": 410,
+      "top_m": 1.3607887867045394,
+      "bottom_m": 0.09342629779547444,
+      "low": false
+     },
+     "right": {
+      "points": 2533,
+      "top_m": 1.0469868715953825,
+      "bottom_m": 0.08893110196113578,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 100.7661351594321,
+     "0.30-0.60": 102.99641281115709,
+     "0.60-1.20": 107.3657915552887
+    },
+    "floor_z": -0.3448895268440246,
+    "n_sweeps": 33,
+    "n_pts": 55462
+   }
+  },
+  {
+   "feature": "F03",
+   "walk": "walk_A",
+   "group": 4,
+   "tape": 87.5,
+   "report4": 92.68775959678503,
+   "v1_rerun": 92.65704647696046,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 33084
+   }
+  },
+  {
+   "feature": "F03",
+   "walk": "walk_B",
+   "group": 6,
+   "tape": 87.5,
+   "report4": 90.06930447716482,
+   "v1_rerun": 89.82004867991265,
+   "v2": {
+    "width_cm": 82.36434281749835,
+    "se_cm": 1.32211427462606,
+    "halves_cm": [
+     84.78986102910189,
+     81.35312672872162
+    ],
+    "trusted": true,
+    "reasons": [
+     "ok"
+    ],
+    "axis_deg": 0.0,
+    "overlap_m": [
+     2.406123578905632,
+     3.6750879493349187
+    ],
+    "range_m": 2.406123578905632,
+    "sides": {
+     "left": {
+      "points": 870,
+      "top_m": 1.2729559921932219,
+      "bottom_m": 0.10159748312294475,
+      "low": false
+     },
+     "right": {
+      "points": 1353,
+      "top_m": 1.340134590779543,
+      "bottom_m": 0.13943123143434513,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 91.4218292308647,
+     "0.30-0.60": 90.26704179748128,
+     "0.60-1.20": 91.09526223444091
+    },
+    "floor_z": -0.09124349582195274,
+    "n_sweeps": 31,
+    "n_pts": 47068
+   }
+  },
+  {
+   "feature": "F03",
+   "walk": "walk_C",
+   "group": 4,
+   "tape": 87.5,
+   "report4": 89.82305563246803,
+   "v1_rerun": 89.77573465719517,
+   "v2": {
+    "width_cm": 71.24066898038977,
+    "se_cm": 5.624407456298133,
+    "halves_cm": [
+     66.19381457757055,
+     77.33073963802309
+    ],
+    "trusted": false,
+    "reasons": [
+     "unstable_fit",
+     "halves_disagree"
+    ],
+    "axis_deg": -2.0,
+    "overlap_m": [
+     2.3804316124113845,
+     3.685285348790121
+    ],
+    "range_m": 2.3804316124113845,
+    "sides": {
+     "left": {
+      "points": 455,
+      "top_m": 1.2805067311334608,
+      "bottom_m": 0.1051756776070594,
+      "low": false
+     },
+     "right": {
+      "points": 894,
+      "top_m": 1.3433659191456433,
+      "bottom_m": 0.12593121096730223,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 80.66206765290723,
+     "0.30-0.60": 78.34991412479742,
+     "0.60-1.20": 80.83409464445835
+    },
+    "floor_z": -0.08813531744480124,
+    "n_sweeps": 19,
+    "n_pts": 29703
+   }
+  },
+  {
+   "feature": "F04",
+   "walk": "walk_A",
+   "group": 6,
+   "tape": 86.5,
+   "report4": 82.06813204241669,
+   "v1_rerun": 82.17622364321826,
+   "v2": {
+    "width_cm": 48.27582020254914,
+    "se_cm": 17.245739884712346,
+    "halves_cm": [
+     44.89988260513948,
+     45.158380587225516
+    ],
+    "trusted": false,
+    "reasons": [
+     "unstable_fit"
+    ],
+    "axis_deg": 22.0,
+    "overlap_m": [
+     0.923886670659212,
+     1.8481591207712769
+    ],
+    "range_m": 0.923886670659212,
+    "sides": {
+     "left": {
+      "points": 111,
+      "top_m": 0.7414096820294858,
+      "bottom_m": 0.08231523717045774,
+      "low": false
+     },
+     "right": {
+      "points": 2323,
+      "top_m": 0.6447329137808087,
+      "bottom_m": 0.09800495813786973,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 92.56089861087669,
+     "0.30-0.60": 95.28538735451224,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.06899100714921941,
+    "n_sweeps": 10,
+    "n_pts": 13300
+   }
+  },
+  {
+   "feature": "F04",
+   "walk": "walk_B",
+   "group": 10,
+   "tape": 86.5,
+   "report4": 79.63005309786098,
+   "v1_rerun": 79.46614923215415,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 40858
+   }
+  },
+  {
+   "feature": "F04",
+   "walk": "walk_C",
+   "group": 6,
+   "tape": 86.5,
+   "report4": 79.10375749366683,
+   "v1_rerun": 78.96833122259193,
+   "v2": {
+    "width_cm": 91.52928483360276,
+    "se_cm": 1.9983158007679656,
+    "halves_cm": [
+     53.3684922053434,
+     46.79732594731032
+    ],
+    "trusted": false,
+    "reasons": [
+     "halves_disagree"
+    ],
+    "axis_deg": 23.0,
+    "overlap_m": [
+     1.4042546004197436,
+     1.7091499941288524
+    ],
+    "range_m": 1.4042546004197436,
+    "sides": {
+     "left": {
+      "points": 450,
+      "top_m": 1.1675816331696507,
+      "bottom_m": 0.10368712213754645,
+      "low": false
+     },
+     "right": {
+      "points": 2572,
+      "top_m": 0.7428565796375268,
+      "bottom_m": 0.10903867421388617,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 92.44371832235196,
+     "0.30-0.60": 93.11099091350843,
+     "0.60-1.20": 91.64946292205074
+    },
+    "floor_z": -0.08265254464745514,
+    "n_sweeps": 14,
+    "n_pts": 20941
+   }
+  },
+  {
+   "feature": "F05a",
+   "walk": "walk_A",
+   "group": 8,
+   "tape": 65.5,
+   "report4": null,
+   "v1_rerun": null,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 20399
+   }
+  },
+  {
+   "feature": "F05a",
+   "walk": "walk_B",
+   "group": 11,
+   "tape": 65.5,
+   "report4": null,
+   "v1_rerun": 102.07314128793664,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 42508
+   }
+  },
+  {
+   "feature": "F05a",
+   "walk": "walk_C",
+   "group": 7,
+   "tape": 65.5,
+   "report4": 88.87004252682127,
+   "v1_rerun": 88.56224507698862,
+   "v2": {
+    "width_cm": 40.00654996148476,
+    "se_cm": 2.715666968920264,
+    "halves_cm": [
+     37.612048071910785,
+     39.21037606630637
+    ],
+    "trusted": false,
+    "reasons": [
+     "unstable_fit"
+    ],
+    "axis_deg": 11.0,
+    "overlap_m": [
+     2.356508051546523,
+     3.083869876165667
+    ],
+    "range_m": 2.356508051546523,
+    "sides": {
+     "left": {
+      "points": 81,
+      "top_m": 0.8017544681549069,
+      "bottom_m": 0.09140757589340201,
+      "low": false
+     },
+     "right": {
+      "points": 735,
+      "top_m": 0.8615487658596039,
+      "bottom_m": 0.09017613788604728,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": null,
+     "0.30-0.60": null,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.34640603160858147,
+    "n_sweeps": 5,
+    "n_pts": 8373
+   }
+  },
+  {
+   "feature": "F05c",
+   "walk": "walk_F05c",
+   "group": 1,
+   "tape": 84.5,
+   "report4": null,
+   "v1_rerun": null,
+   "v2": {
+    "width_cm": null,
+    "trusted": false,
+    "reasons": [
+     "no_pair"
+    ],
+    "n_pts": 10013
+   }
+  },
+  {
+   "feature": "F05c",
+   "walk": "walk_F05c",
+   "group": 2,
+   "tape": 84.5,
+   "report4": 88.08001341311683,
+   "v1_rerun": 92.47630723674759,
+   "v2": {
+    "width_cm": 55.3362273276758,
+    "se_cm": 3.817066202650347,
+    "halves_cm": [
+     55.88653358907606,
+     62.652516096722266
+    ],
+    "trusted": false,
+    "reasons": [
+     "unstable_fit",
+     "halves_disagree"
+    ],
+    "axis_deg": 8.0,
+    "overlap_m": [
+     2.985493760384034,
+     3.9911638420431674
+    ],
+    "range_m": 2.985493760384034,
+    "sides": {
+     "left": {
+      "points": 306,
+      "top_m": 1.4206078776001927,
+      "bottom_m": 0.14490237811654796,
+      "low": false
+     },
+     "right": {
+      "points": 3061,
+      "top_m": 1.015209701931476,
+      "bottom_m": 0.08578391271829597,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 64.42559534300673,
+     "0.30-0.60": 76.41987488416004,
+     "0.60-1.20": 75.18659438685754
+    },
+    "floor_z": -0.09158563935756675,
+    "n_sweeps": 15,
+    "n_pts": 27306
+   }
+  },
+  {
+   "feature": "F05c",
+   "walk": "walk_F05c",
+   "group": 3,
+   "tape": 84.5,
+   "report4": 91.71536770577525,
+   "v1_rerun": 91.64377480468966,
+   "v2": {
+    "width_cm": 90.91377397188118,
+    "se_cm": 0.18605018761051068,
+    "halves_cm": [
+     91.11226695908094,
+     90.83227811303531
+    ],
+    "trusted": true,
+    "reasons": [
+     "ok"
+    ],
+    "axis_deg": -2.0,
+    "overlap_m": [
+     1.0155033112595708,
+     1.985042269388547
+    ],
+    "range_m": 1.0155033112595708,
+    "sides": {
+     "left": {
+      "points": 1540,
+      "top_m": 0.29035729820966705,
+      "bottom_m": 0.08566571545600885,
+      "low": true
+     },
+     "right": {
+      "points": 2307,
+      "top_m": 0.3062777857995034,
+      "bottom_m": 0.08679508660852903,
+      "low": true
+     }
+    },
+    "low_obstacle": true,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 90.67463332405427,
+     "0.30-0.60": 141.64170287472675,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.11781008261442177,
+    "n_sweeps": 21,
+    "n_pts": 17667
+   }
+  },
+  {
+   "feature": "F05c",
+   "walk": "walk_F05c",
+   "group": 4,
+   "tape": 84.5,
+   "report4": 165.4695659917281,
+   "v1_rerun": 165.94558193668823,
+   "v2": {
+    "width_cm": 77.86689322625598,
+    "se_cm": 2.242441199716217,
+    "halves_cm": [
+     86.75419845547465,
+     80.28685847033043
+    ],
+    "trusted": false,
+    "reasons": [
+     "halves_disagree"
+    ],
+    "axis_deg": -11.0,
+    "overlap_m": [
+     2.110371658255687,
+     3.8642907494433953
+    ],
+    "range_m": 2.110371658255687,
+    "sides": {
+     "left": {
+      "points": 486,
+      "top_m": 0.6913111787974833,
+      "bottom_m": 0.08601909594535818,
+      "low": false
+     },
+     "right": {
+      "points": 427,
+      "top_m": 1.3771590359282493,
+      "bottom_m": 0.0876914328622817,
+      "low": false
+     }
+    },
+    "low_obstacle": false,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 84.29367635730874,
+     "0.30-0.60": null,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.12954798525571815,
+    "n_sweeps": 14,
+    "n_pts": 20337
+   }
+  },
+  {
+   "feature": "F05c",
+   "walk": "walk_F05c",
+   "group": 6,
+   "tape": 84.5,
+   "report4": 167.2182209188883,
+   "v1_rerun": 166.72077051082746,
+   "v2": {
+    "width_cm": 77.65775934603015,
+    "se_cm": 1.0308947983115195,
+    "halves_cm": [
+     63.92459762419581,
+     165.24020865240362
+    ],
+    "trusted": false,
+    "reasons": [
+     "halves_disagree"
+    ],
+    "axis_deg": 3.0000000000000004,
+    "overlap_m": [
+     3.4075058327005237,
+     3.7603269784177664
+    ],
+    "range_m": 3.4075058327005237,
+    "sides": {
+     "left": {
+      "points": 379,
+      "top_m": 0.6079951627105473,
+      "bottom_m": 0.08099095492064938,
+      "low": false
+     },
+     "right": {
+      "points": 5999,
+      "top_m": 0.2989807691574095,
+      "bottom_m": 0.08693045702576621,
+      "low": true
+     }
+    },
+    "low_obstacle": true,
+    "clearance_by_height_cm": {
+     "0.08-0.30": 83.01697690846974,
+     "0.30-0.60": null,
+     "0.60-1.20": null
+    },
+    "floor_z": -0.07294987249374374,
+    "n_sweeps": 73,
+    "n_pts": 70830
+   }
+  }
+ ]
+}

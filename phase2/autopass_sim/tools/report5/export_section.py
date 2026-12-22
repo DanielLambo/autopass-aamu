@@ -22,6 +22,9 @@ res = dict(
 for w in ('dev', 'test'):
     f = O / f'real_{w}.json'
     if f.exists(): res[f'clearance_v2_real_{w}'] = dict(json.load(open(f)), source='raw bags', status='development' if w == 'dev' else 'held out')
+res['clearance_v2_synthetic']['status'] = 'held out for the first frozen config (commit 51099ef), 300 seeds'
+res['clearance_v2_synthetic_final'] = dict(json.load(open(O / 'synthetic_test2.json'))['summary'], source='synthetic scenes', status='held out: final config (commit 0432bb0), 300 fresh seeds, run once')
+res['clearance_v2_real_summary'] = dict(json.load(open(O / 'real_summary.json')), source='raw bags')
 json.dump(res, open(D / 'results.json', 'w'), indent=1)
 for f in ('map_v2.json', 'config_clearance.json', *[p.name for p in O.glob('fig_*.png')]): shutil.copy(O / f, D / f)
 print('multiplier', mult); print(json.dumps(T['summary'], indent=0))
